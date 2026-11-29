@@ -5,6 +5,12 @@ All notable changes to FilamentCraft are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.42.5] — 2026-11-29
+
+### Added
+
+- **Self-hosted catalogue fonts.** Set `filamentcraft.fonts.self_host` (`FILAMENTCRAFT_FONTS_SELF_HOST=true`) and the storefront serves catalogue fonts from the uploads disk instead of fonts.bunny.net, so a page makes no third-party font request. Each font is copied once (its CSS and woff2 files, weights 400–700) the first time a page uses it, after the response is sent; `php artisan filamentcraft:fonts` copies every site's theme fonts up front. The copies keep `font-display: swap`, and the page preloads the heading font. Off by default, so nothing changes until you turn it on. (#302)
+
 ## [1.42.4] — 2026-11-28
 
 ### Upgrade

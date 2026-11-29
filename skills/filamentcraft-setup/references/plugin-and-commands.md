@@ -36,6 +36,7 @@ Register one configured plugin instance per panel. Config (`config/filamentcraft
 | `filamentcraft:seed-blueprints` | seed registered page blueprints as drafts (`--site= --owner= --force --dry-run`) |
 | `filamentcraft:sync-themes` | create Theme rows for registered themes |
 | `filamentcraft:media-sync` | register images used in sections into the site's media library |
+| `filamentcraft:fonts` | copy catalogue fonts to the uploads disk for `fonts.self_host` (`[fonts]*` slugs, default every site's theme fonts; `--site=`) |
 | `filamentcraft:customize-section` | variant or replacement of a built-in (`--replace --copy-view --slug= --namespace= --path= --view-path= --force`); prints the `->registerSection()` line when the target is outside `app/Sections` |
 | `filamentcraft:uninstall` | remove generated files (`--drop-tables`, `--keep-config`, `--force`; refuses under `--no-interaction` without `--force`) |
 | `make:filamentcraft-section` | `--livewire --slug= --view= --view-path= --path= --namespace= --force`. All `make:filamentcraft-*` commands prompt for a missing name: pass it under `--no-interaction` |
