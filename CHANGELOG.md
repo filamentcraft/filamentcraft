@@ -5,6 +5,26 @@ All notable changes to FilamentCraft are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.42.6] — 2026-11-30
+
+### Security
+
+- **Imported sites can no longer reach files outside their own form uploads.** A site import could carry submission file entries pointing anywhere on any disk; opening the submission downloaded that file and deleting it removed the file. Imported submissions now drop file entries, and a submission only lists or deletes files inside its own site's form upload folder.
+- **Storefront forms stay bound to their own site.** A visitor could re-point a Form, Contact or Newsletter section at another site over a Livewire update and file submissions (and notification emails) into that site's inbox. The section a storefront Livewire component runs on is now locked.
+- **Shipping signatures cannot be replayed as legacy ones.** A crafted cart store name let a current signature pass the pre-1.41 check, keeping one shop's shipping terms valid forever on any catalog.
+- **Livewire sections are never fragment-cached.** With a tag-capable cache (Redis, Memcached) the first visitor's component snapshot, including their full page URL and query string, was served to everyone for the cache lifetime.
+- **The editor site switcher lists only your own sites.** A new tenant without a live site could see the names of another owner's sites in the dropdown.
+
+### Fixed
+
+- **Checkout tells shoppers why it sent them back.** Sold out, empty cart, expired shipping terms and refused orders now show their message on the checkout page; a failed add shows on the product page.
+- **Prices with a thousands separator.** `1,500` or `10.000` in a shipping or free-shipping setting is read as one thousand five hundred / ten thousand, not 1.50 / 10.00.
+- **Removed products no longer haunt the cart.** The cart badge and the empty-cart check ignore lines whose product or variant is gone.
+- **Deleting the homepage keeps `/` working.** The editor now promotes a published page that is not a variant, as the admin panel does, instead of the next page by id.
+- **Discard always asks first**, since it also rolls saved, unpublished work back to the published version.
+- **Hidden sections stay hidden** when you save them as shared or detach them again.
+- **Checkout and order confirmation show the variant** of each line.
+
 ## [1.42.5] — 2026-11-29
 
 ### Added
