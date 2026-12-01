@@ -14,7 +14,9 @@ This registers `sitemap.xml`, `robots.txt`, `llms.txt` and a `Route::fallback` n
 3. a host that matches a non-live site returns **404** (fail-closed),
 4. otherwise tenancy resolution, then the first live site.
 
-Then the path resolves: `''` is the homepage, then an exact published page slug (nested slugs allowed), then dynamic templates, then redirects. Redirects only fire when nothing else matched.
+Then the path resolves: `''` is the homepage, then an exact published page slug (nested slugs allowed), then a localized slug (see below), then dynamic templates, then redirects. Redirects only fire when nothing else matched.
+
+On a multi-language site a page can have a slug per language (`filamentcraft_template_slugs`, written with `app(FilamentCraft\Routing\LocalizedSlugs::class)->sync($page, ['de' => 'ueber-uns'])`). The page is served on the slug of the visitor's language; its other slugs redirect there (`301` when the URL picks the language, `302` when only the session does). `$page->slugFor('de')` and `$page->publicUrlFor('de')` give the localized slug and URL.
 
 Domains and subdomains are unique per site and normalised on save. A tenant's custom domain needs DNS pointed at the app and a certificate; FilamentCraft only matches the host.
 
@@ -34,7 +36,7 @@ Route::middleware(['web', ResolveShopSite::class])
     ->where('path', '.*');
 ```
 
-Pass `''`, not `null`, for the homepage.
+Pass `''`, not `null`, for the homepage. A locale-prefixed route passes the locale it matched as the third argument, `show($request, $path, $locale)`, so localized slugs are served and the other slugs redirect inside the prefix.
 
 ## Telling FilamentCraft your URLs
 
@@ -45,6 +47,8 @@ Editor "view live" links, sitemaps, canonicals and hreflang all ask the plugin f
 ->publicUrlUsing(fn (Template $template): ?string => route('page.show', $template->slug))   // null falls through
 ->localeUrlsUsing(fn (Site $site, string $locale, bool $isDefault): ?string => $isDefault ? url('/') : url("/{$locale}"))
 ```
+
+A `localeUrlsUsing()` closure that rebuilds the current path wraps it in `FilamentCraft::localizedPath($site, $path, $locale)` so each language gets its own slug.
 
 ## Redirects
 
