@@ -41,6 +41,21 @@ $run = app(LocaleTranslator::class)->translateTemplate($page, $site, 'en', 'fr',
 - Only text is sent; links, HTML, placeholders and numbers are protected and checked. A per-site translation memory makes re-runs nearly free.
 - From artisan or a queue there is no logged-in user, so a `->aiAccess(fn ($user) => …)` closure on the plugin may refuse. Rate limit: `ai.limits.requests_per_minute` (30).
 
+## A slug per language
+
+A page can have its own slug in each extra language (`/ueber-uns` for `/about`). Editors set it under Page settings → **URL in other languages**; in code:
+
+```php
+use FilamentCraft\Routing\LocalizedSlugs;
+
+app(LocalizedSlugs::class)->sync($page, ['de' => 'ueber-uns', 'nl' => null]);   // null or '' removes; languages not passed stay
+```
+
+- Lowercase `alpha_dash`, unique per site and language, never another page's own slug (`LocalizedSlugs::conflict()` checks). Not for the homepage, variants or dynamic-page templates.
+- A changed slug leaves a redirect unless `redirect: false`. Stored links keep the default slug; links, menus, canonical, hreflang, sitemap and the switcher component emit the localized one.
+- Needs the `filamentcraft_template_slugs` table (`php artisan filamentcraft:upgrade`); without it `sync()` does nothing.
+- When translating a site, set the slugs in the same change as the content, or the translated page keeps the default-language URL.
+
 ## Per-locale SEO
 
 Titles and descriptions are per locale and are not inherited (only `og_image` and `indexable` are). Write them for every language: seo-and-redirects.md.
@@ -67,6 +82,7 @@ app()->setLocale($locale);
 $html = app(TemplateRenderer::class)->render($template, 'published', $locale, $context);
 ```
 
+- With localized slugs, pass the locale on: `app(PublicSiteController::class)->show($request, $path, $locale)` serves the localized slug and redirects the others, and the resolver closure wraps the path in `FilamentCraft::localizedPath($site, $path, $locale)`.
 - Register one route per prefix; optional-parameter routes nest badly, so two routes (`/{locale}/{path?}` constrained to the site's codes, and `/{path?}`) is the reliable shape.
 - With a custom resolver the Header section opts out of the fragment cache and the sitemap drops inline `xhtml:link` alternates. Resolvers are keyed per panel; a later registration wins the default.
 - Pages your app renders in the site shell (cart, checkout, account via `#[Storefront]`, `Route::filamentCraftStorefront`, Folio) get **no** hreflang from `<x-filamentcraft::layout>`. Add `@push('fc-head') <x-filamentcraft::hreflang :site="$site" :current="$locale" /> @endpush` and `<x-filamentcraft::locale-switcher :site="$site" :current="$locale" />`. A Livewire component that renders a switcher needs the `FilamentCraft\Livewire\Concerns\PinsPageUrl` trait (or links point at `/livewire/update`). A hand-built switcher uses `LocaleAlternate::forSwitcher()`, not `forSite()`: with `remember` on, switchers name the default locale explicitly (`?locale=en`) so "back to default" beats the remembered choice.

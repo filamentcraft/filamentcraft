@@ -5,6 +5,25 @@ All notable changes to FilamentCraft are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.42.7] — 2026-12-01
+
+### Upgrade
+
+Run `php artisan filamentcraft:upgrade`; it adds the `filamentcraft_template_slugs` table. Until then nothing changes and the new fields stay hidden. If you route locale-prefixed URLs yourself, pass the locale to `PublicSiteController::show($request, $path, $locale)` (or call `TemplateResolver::resolveWithContext($site, $path, $locale)` and redirect to `canonicalPath` when it is set). URLs your `localeUrlsUsing()` closure returns get the right slug for each language automatically; `FilamentCraft::localizedPath($site, $path, $locale)` does the same translation when you build page URLs yourself.
+
+A banner Store Hero that already has perks now shows them.
+
+### Added
+
+- **A slug per language for pages.** On a site with more than one language, Page settings (and the Templates resource) has a **URL in other languages** group with one slug per language. A language left empty keeps the page's own slug, so existing sites are unchanged. The storefront serves the page under the slug for the visitor's language and redirects the other languages' slugs, and old slugs when **Redirect the old URL** is ticked, to it: a 301 when the URL names the language, a 302 when only the visitor's remembered language does. Canonical, hreflang, the sitemap, breadcrumbs, the `<x-filamentcraft::locale-switcher>` component and links to pages in menus, link settings and rich text use the localized slug. Exports and imports carry it. A slug already used by another page in any language is rejected. (#303)
+  - Links you saved keep the page's own slug, so renaming a localized slug never rewrites content.
+  - The header's built-in language switcher stays cacheable: it links to `?locale=`, and the redirect lands the visitor on the localized slug.
+
+### Fixed
+
+- **Store Hero shows its perks in every layout.** The banner layout now shows perks as a centred row below the buttons, so a banner hero that already had perks (including the built-in **Bold** preset) now shows them. Images 2 and 3 are offered only in the collage layout, the one that shows them; anything you uploaded is kept if you switch back. Perks with an empty label are skipped. (#339)
+- **Articles offers the column count only in the grid layout.** The featured layout has its own fixed arrangement, so the setting is hidden there.
+
 ## [1.42.6] — 2026-11-30
 
 ### Security
