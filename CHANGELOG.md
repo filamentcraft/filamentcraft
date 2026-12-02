@@ -5,6 +5,13 @@ All notable changes to FilamentCraft are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.42.8] — 2026-12-02
+
+### Fixed
+
+- **Self-hosted fonts copy in one visit.** With `fonts.self_host` on, the first visit that needs a new font now downloads its files in parallel and lifts PHP's time limit for the copy, so a family with many files no longer stops half-copied at the 30-second limit. A family left half-copied by an earlier version finishes on the next visit and only fetches the missing files. Running `php artisan filamentcraft:fonts` on deploy still copies every font ahead of time.
+- **White-label storefronts no longer show the package's class name.** Interactive sections (newsletter, forms) wrote `FilamentCraft\Sections\Data\SectionData` into the Livewire snapshot in the page source. The snapshot now carries only the section's data.
+
 ## [1.42.7] — 2026-12-01
 
 ### Upgrade
