@@ -5,6 +5,16 @@ All notable changes to FilamentCraft are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.42.9] — 2026-12-03
+
+### Added
+
+- **Edit your own records without leaving the editor.** A new `Records` setting lists records from a source your app registers with `FilamentCraftPlugin::recordSources()`, one row per record with a status badge. **Edit** and **Add** open your own Filament form in a modal over the editor, and the preview refreshes after saving. `EloquentRecordSource` covers one Eloquent model scoped to the site; implement `RecordSource` for anything else. Saves write your table straight away and are not part of the page draft. Sections with a `Records` setting are not fragment-cached. See [Host records](/guide/host-records). (#341)
+
+### Fixed
+
+- **Rich-text links to a page that was deleted or became a variant.** They now keep their stored link when that path on the same site still opens a published page (for example a dynamic page that took over the URL). Otherwise they show as plain text, as before. (#346)
+
 ## [1.42.8] — 2026-12-02
 
 ### Fixed
