@@ -5,6 +5,12 @@ All notable changes to FilamentCraft are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.42.13] — 2026-12-05
+
+### Added
+
+- **Open the editor on a panel.** `?panel=themes` (or `sections`, `media`, `history`) opens that rail panel on load, and `?preset=bold` opens Themes previewing that preset, one click from **Apply theme**. `EditorUrl::to($site, open: EditorPanel::Themes)` and `EditorUrl::to($site, preset: 'bold')` build the links, so a host app's own look picker can send people straight to a preview. Unavailable panels and unregistered or Brand Kit-blocked presets are ignored; the older `?history` link still works. See [Theme presets](/guide/theming/theme-presets#deep-link).
+
 ## [1.42.12] — 2026-12-04
 
 Existing headers and footers render exactly as before; every new option starts off. No upgrade command is needed.
