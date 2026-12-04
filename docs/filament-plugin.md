@@ -1,10 +1,16 @@
 **[Live demo](https://demo.filamentcraft.dev/launch/admin)** (no signup) · **[Documentation](https://filamentcraft.dev/guide/introduction)** · [Website](https://filamentcraft.dev) · [Pricing](https://filamentcraft.dev/pricing) · [Changelog](https://filamentcraft.dev/changelog)
 
-FilamentCraft turns your Filament panel into a Shopify-style website builder. Your clients and your team build pages from sections, see every change in a live preview, and publish when they are ready, all inside the admin they already use. You keep full control in PHP: custom sections, themes, tenancy, routing, SEO and the data behind every storefront section.
+**FilamentCraft is a Shopify-style visual website builder and page builder for Laravel and Filament v4 and v5.** It turns your Filament panel into a website builder. Your clients and your team build pages from sections, see every change in a live preview, and publish when they are ready, all inside the admin they already use. You keep full control in PHP: custom sections, themes, tenancy, routing, SEO and the data behind every storefront section.
 
 You don't need a separate CMS, a second login or a JavaScript front end to maintain. Published pages are server-rendered Blade, fast by default and built for search engines and AI answer engines.
 
-![The FilamentCraft editor with the Hero section selected: section list on the left, live canvas in the middle, settings on the right](https://filamentcraft.dev/images/hero-editor.png)
+![FilamentCraft visual website builder for Filament: section tree on the left, live preview of the page in the middle](https://raw.githubusercontent.com/filamentcraft/filamentcraft/main/art/listing/filamentcraft-visual-editor-live-preview.jpg)
+
+### Light and dark editor
+
+The editor has its own light and dark mode, separate from the site you are editing. Every screen below works in both.
+
+![FilamentCraft editor in dark mode with the Hero section settings open on the right](https://raw.githubusercontent.com/filamentcraft/filamentcraft/main/art/listing/filamentcraft-editor-dark-mode.jpg)
 
 ## Why FilamentCraft
 
@@ -155,7 +161,9 @@ FilamentCraft ships compiled CSS, so the editor and built-in sections work right
 - Light and dark editor chrome, independent of the site you are editing.
 - An **Exit** button takes people back to the page they opened the editor from.
 
-![The editor previewing a page on a tablet frame](https://filamentcraft.dev/images/live-preview-devices.png)
+![FilamentCraft live preview on a tablet frame inside the Filament panel](https://filamentcraft.dev/images/live-preview-devices.png)
+
+![FilamentCraft phone preview: the same page rendered at mobile width with a responsive layout](https://raw.githubusercontent.com/filamentcraft/filamentcraft/main/art/listing/filamentcraft-mobile-preview.jpg)
 
 ## Built-in sections
 
@@ -167,7 +175,7 @@ FilamentCraft registers 39 built-in section types with 150 presets between them:
 - **Forms:** Contact form, Form, Newsletter
 - **Commerce:** Store hero, Category grid, Product carousel, Product listing, Product page, Cart, Checkout
 
-![The Add a section catalog with search, Create your own and the section thumbnails](https://filamentcraft.dev/images/section-catalog.png)
+![The Add a section catalog in dark mode, with search, Create your own and live section thumbnails](https://filamentcraft.dev/images/section-catalog-dark.png)
 
 A few things the sections do for you:
 
@@ -200,7 +208,7 @@ Editors can design their own section types in the browser, without PHP. They com
 
 Responsive behavior is designed in the builder itself: switch the canvas to phone width and adjust the layout for small screens before you save.
 
-![Designing the phone layout of a custom section in the section builder](https://filamentcraft.dev/images/section-builder-mobile.png)
+![Designing the phone layout of a custom section in the no-code section builder, dark mode](https://filamentcraft.dev/images/section-builder-mobile-dark.png)
 
 Custom HTML, scripts and site-wide CSS stay off until you allow them, globally or per site:
 
@@ -224,7 +232,9 @@ FilamentCraftPlugin::make()->allowCustomCode(
 - **Brand kit:** lock a panel to a client's fonts and color palette so editors cannot wander off-brand.
 - **Custom themes:** one PHP class declares the settings panel editors see, and every value becomes a CSS variable.
 
-![The theme library with the Modern, Editorial, Bold and Elegant presets](https://filamentcraft.dev/images/theme-panel.png)
+![FilamentCraft theme presets: Modern, Editorial, Bold and Elegant, each a full site look](https://raw.githubusercontent.com/filamentcraft/filamentcraft/main/art/listing/filamentcraft-theme-presets.jpg)
+
+![Editing a color scheme in the FilamentCraft editor, dark mode](https://filamentcraft.dev/images/color-scheme-editor-dark.png)
 
 ```bash
 php artisan make:filamentcraft-theme Acme
@@ -243,7 +253,9 @@ Each page is authored once per language, and every language is its own content s
 - Locale URLs use a query parameter or a path prefix, or your own resolver through `localeUrlsUsing()`.
 - The editor UI ships in English, Arabic, German, Spanish, French, Japanese, Dutch and Portuguese.
 
-![The editor language switcher with English, French and Arabic, the Arabic entry tagged RTL](https://filamentcraft.dev/images/locale-menu.png)
+![A FilamentCraft page in Arabic: the whole canvas flips to right-to-left](https://raw.githubusercontent.com/filamentcraft/filamentcraft/main/art/listing/filamentcraft-editor-arabic-rtl.jpg)
+
+![The editor language switcher with English, French and Arabic, the Arabic entry tagged RTL, dark mode](https://filamentcraft.dev/images/locale-menu-dark.png)
 
 ## Media library
 
@@ -258,7 +270,7 @@ FilamentCraftPlugin::make()
     ->imageSources([UnsplashImageSource::class]);
 ```
 
-![The media gallery tab in the editor rail, listing the site's images](https://filamentcraft.dev/images/media-library-gallery.png)
+![The FilamentCraft media library tab in the editor rail, dark mode](https://filamentcraft.dev/images/media-library-gallery-dark.png)
 
 ## Menus and links
 
@@ -300,6 +312,10 @@ Sites belong to any owner model (`User`, `Team`, `Workspace`, `Shop`, and so on)
 FilamentCraftPlugin::make()
     ->tenantSites(Workspace::class);
 ```
+
+Each tenant gets its own site with its own theme, pages and content. Here is a second site from the same install:
+
+![A second tenant site, Cascade Coffee, edited in the same FilamentCraft install](https://raw.githubusercontent.com/filamentcraft/filamentcraft/main/art/listing/filamentcraft-multi-tenant-second-site.jpg)
 
 For a single site:
 
@@ -376,6 +392,8 @@ use FilamentCraft\Commerce\Contracts\Storefront;
 
 $this->app->singleton(Storefront::class, ShopStorefront::class);
 ```
+
+![FilamentCraft storefront sections: a store hero, category grid and product carousels in the editor](https://raw.githubusercontent.com/filamentcraft/filamentcraft/main/art/listing/filamentcraft-ecommerce-storefront-editor.jpg)
 
 Your class returns `ProductData` and `CategoryData` value objects and handles `placeOrder()`. You get:
 
@@ -545,6 +563,38 @@ Every plan is the same software with no feature gates. Plans differ in how many 
 | Platform | $799 | Unlimited, including a self-serve SaaS where your customers create their own sites | Lifetime |
 
 All licenses are one-time payments. When the update window ends, nothing breaks: the last version you downloaded keeps working with no watermark.
+
+## FAQ
+
+**What is FilamentCraft?**
+A visual website builder for Laravel that runs inside a Filament panel. Editors build pages from drag-and-drop sections with a live preview, and published pages are server-rendered Blade.
+
+**Which Filament versions does it support?**
+Filament 4 and Filament 5 from one codebase, with Livewire 3 or 4, Laravel 11, 12 or 13 and PHP 8.2 or newer.
+
+**Is it a CMS?**
+It covers the website side of a CMS: pages, sections, menus, media, languages, SEO and forms. Your own models and data stay in your app, and the page builder reads them through small contracts.
+
+**Can my customers build their own sites, like in a SaaS?**
+Yes. Sites belong to any owner model, each one can have its own domain, and you can create a ready site per customer in one call. No tenancy package is required.
+
+**Does it support Arabic and other right-to-left languages?**
+Yes. Content is per language, right-to-left languages flip the canvas and the published page, and `hreflang` and per-language sitemaps are added for you.
+
+**Can I build an online store with it?**
+Yes. Storefront sections cover product grids, product pages with variants, a cart and a checkout, and they read your own catalog through one `Storefront` contract.
+
+**Do I need a JavaScript front end?**
+No. Published pages are Blade rendered on the server. If your app uses Inertia, React, Vue or Livewire, `--standalone` adds an editor-only panel.
+
+**Is AI required?**
+No. The AI assistant is optional and off until you install `laravel/ai` and set a provider key.
+
+**Can I try it before buying?**
+Yes. The [live demo](https://demo.filamentcraft.dev/launch/admin) opens the editor with no signup.
+
+**How is it licensed?**
+One-time payment from $49, with every feature in every plan. See [pricing](https://filamentcraft.dev/pricing).
 
 ## Support
 
