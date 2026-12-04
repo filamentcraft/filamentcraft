@@ -5,6 +5,15 @@ All notable changes to FilamentCraft are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.42.14] — 2026-12-05
+
+Nothing changes until you switch something on. No upgrade command is needed.
+
+### Added
+
+- **Full-width buttons on phones.** Theme settings › Buttons has a **Full-width buttons on phones** switch for the whole site, and the Hero, Store hero, Call to action and Countdown sections have **Buttons on phones** in their Look panel to turn it on or off for one section. Below 640px each button in the row then takes the full width, stacked. Off by default. Custom sections opt in by adding `fc-btn-row` to their button row; see [Look knobs](/guide/custom-sections#look-knobs). The switch ships with the built-in Studio theme; a custom theme adds it with `Checkbox::make('button_mobile_full')->cssVar('--button-mobile-min')->cssValues('100%', '')`, and the per-section option works with any theme. (#348)
+- **A supported list of selectors for Custom CSS.** [Stable CSS selectors](/guide/theming/css-selectors) lists the classes, data attributes and CSS variables Custom CSS can rely on, including how they behave on a white-label storefront. Renaming or removing one is announced under **Upgrade**; anything not listed is internal. (#351)
+
 ## [1.42.13] — 2026-12-05
 
 ### Added
