@@ -5,6 +5,18 @@ All notable changes to FilamentCraft are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.42.11] — 2026-12-04
+
+### Added
+
+- **Add your own settings to a built-in section.** `FilamentCraftPlugin::sectionSettings(HeaderSection::class, fn (?Site $site) => [...])` adds settings to that section's panel without subclassing it, under a **More settings** group unless your list starts with its own `Group`. Ids must start with `host_`; one that doesn't, or that repeats an id, is reported and skipped. Values are saved with the section, survive presets, export and import, and reach your render hooks as `$section->settings->get('host_…')`. A `Records` setting works here too. See [Add settings to a built-in section](/guide/customizing-built-in-sections#add-settings-to-a-built-in-section). (#333, #320)
+- **Colour schemes have a display name.** The scheme editor has a **Name** field, and the colour panel shows the name instead of the slug. Themes and theme presets can ship names, one per language, with `scheme_names`. The slug and every stored scheme choice stay the same. See [Naming schemes](/guide/theming/color-schemes#naming-schemes). (#334)
+
+### Fixed
+
+- **Hero accent colour keeps the button label readable.** With **Use accent colour** on, a button whose label would drop under 3:1 on the accent (white on a white accent, for example) now gets a black or white label. Buttons that were already readable render exactly as before. (#349)
+- **Add in a Records list uses the form's defaults.** The Add modal now starts from the host form's `->default()` values; before, every field started empty. (#341)
+
 ## [1.42.10] — 2026-12-04
 
 ### Added
