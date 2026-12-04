@@ -21,6 +21,8 @@
   <a href="https://filamentcraft.dev">Docs</a> ·
   <a href="https://filamentcraft-video.pages.dev">30-second video</a> ·
   <a href="https://filamentcraft.dev/pricing">Pricing</a> ·
+  <a href="https://filamentcraft.dev/faq">FAQ</a> ·
+  <a href="https://filamentcraft.dev/compare/">Compare</a> ·
   <a href="CHANGELOG.md">Changelog</a> ·
   <a href="https://github.com/filamentcraft/filamentcraft/issues">Issues</a>
 </p>
@@ -68,7 +70,7 @@ Drag sections to reorder them and the preview updates as you go. Preview at desk
 
 <img src="https://raw.githubusercontent.com/filamentcraft/filamentcraft/main/art/readme/phone.jpg" alt="The coffee roaster homepage previewed inside a phone frame" width="100%">
 
-### 38 built-in sections, plus your own
+### 39 built-in sections, plus your own
 
 Hero, features, bento grid, pricing, FAQ, testimonials, gallery, team, timeline, video, countdown, locations, contact and newsletter forms, commerce sections and more. Each comes with presets in four styles (modern, editorial, bold, elegant). Write your own sections in PHP and Blade, or let your users build new section types in the browser with the no-code section builder: no PHP, no release.
 
@@ -208,6 +210,16 @@ Filament 4 runs with Livewire 3 and Filament 5 with Livewire 4, from one codebas
 - Watch the 30-second tour:
 
 <a href="https://filamentcraft-video.pages.dev"><img src="https://raw.githubusercontent.com/filamentcraft/filamentcraft/main/art/readme/video-poster.jpg" alt="Play the 30-second FilamentCraft video" width="100%"></a>
+
+## How it compares
+
+FilamentCraft is a website builder your users run, not a block field for developers. Honest, dated comparisons with the free options:
+
+- [The best Laravel page builders in 2026](https://filamentcraft.dev/blog/best-laravel-page-builders): thirteen tools in one table
+- vs [Layup](https://filamentcraft.dev/compare/filamentcraft-vs-layup), [Filament Fabricator](https://filamentcraft.dev/compare/filamentcraft-vs-filament-fabricator), [Mason](https://filamentcraft.dev/compare/filamentcraft-vs-mason), [VoodBuilder](https://filamentcraft.dev/compare/filamentcraft-vs-voodbuilder) and the [Filament Builder field](https://filamentcraft.dev/compare/filamentcraft-vs-filament-builder)
+- vs [GrapesJS](https://filamentcraft.dev/compare/filamentcraft-vs-grapesjs), [Laravel-Pagebuilder](https://filamentcraft.dev/compare/filamentcraft-vs-laravel-pagebuilder), [Statamic](https://filamentcraft.dev/compare/filamentcraft-vs-statamic) and [Elementor](https://filamentcraft.dev/compare/elementor-alternative-for-laravel)
+
+More: [what a Laravel website builder is](https://filamentcraft.dev/laravel-website-builder), [a white-label website builder for your SaaS](https://filamentcraft.dev/use-cases/white-label-website-builder), [client-editable sites for agencies](https://filamentcraft.dev/use-cases/agencies), the [FAQ](https://filamentcraft.dev/faq) and [who makes it](https://filamentcraft.dev/about).
 
 ## Support
 
