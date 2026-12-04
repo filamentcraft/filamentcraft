@@ -5,6 +5,30 @@ All notable changes to FilamentCraft are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.42.10] — 2026-12-04
+
+### Added
+
+- **Columns on phones for Product listing.** Pick one or two products per row on phones, as Category grid already allows. One stays the default.
+
+### Changed
+
+- **Empty product carousels and category grids are left out of live pages.** A store with no products yet no longer shows a heading over nothing. The editor still shows the empty-state hint.
+- **"Top rated" sort only when something is rated.** Product listing hides the option while no product in the results has a rating.
+
+### Fixed
+
+- **Fonts stay loaded after a short outage.** When the Bunny Fonts list could not be fetched, the four-font fallback was cached for a day, so any other theme font loaded no stylesheet until then. The fallback is now kept for five minutes.
+- **Prices in Pricing and stats keep their punctuation tight.** Tabular figures spread "£3.5k" and "£24,000" apart in some fonts; numbers now use the font's own spacing.
+- **"Most popular" badge padding.** The Pricing badge text touched the edges of its pill and could wrap.
+- **Product listing sort on phones.** The sort options scroll in one row instead of squeezing into two-line pills.
+- **Theme presets no longer look customized right after they are applied** when a preset sets a theme setting to its default value.
+- **`filamentcraft:doctor` with tenant routes** no longer warns about SEO files when the app serves its own `/sitemap.xml` and `/robots.txt`.
+
+### Docs
+
+- Starter kits: every kit now ships its own theme presets. Updated for the new Northbay, Kiln Street and Stallhouse looks, glaze variants, the shop-type sign-up and the look picker in the React, Vue and Livewire kits.
+
 ## [1.42.9] — 2026-12-03
 
 ### Added
