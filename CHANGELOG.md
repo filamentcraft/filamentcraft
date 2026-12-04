@@ -5,6 +5,19 @@ All notable changes to FilamentCraft are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.42.12] — 2026-12-04
+
+Existing headers and footers render exactly as before; every new option starts off. No upgrade command is needed.
+
+### Added
+
+- **Three more header layouts.** **Centered: logo above the menu** puts the logo in the middle of the first row and the menu centred on a row below (#335). **Two rows** keeps the logo, a centre slot and the actions on top and gives the menu its own row; fill the slot with the new `HeaderCenter` render hook (#287). **Logo in the middle, menu on both sides** splits the menu around a centred logo (#255). The existing **Centered** option keeps its one-row look and is now labelled **Menu centered (one row)**. See [Header layouts](/guide/built-in-sections#header-layouts).
+- **Logo in the middle on phones.** **Layout on phones** puts the menu button first, the logo in the middle and the actions at the end (#297).
+- **Header that shows on scroll up.** With the header pinned, **While pinned › Show on scroll up** hides it while visitors scroll down and brings it back as soon as they scroll up, reach the top or tab into it. It stays put while a menu is open, skips the slide under reduced motion, and never hides in the editor (#337).
+- **Dropdown style.** **Dropdown corners**, **Dropdown shadow** and **Dropdown border** style the menu dropdowns and the language menu, so square dropdowns can sit next to rounded buttons. Your own dropdowns can read `--fc-dropdown-radius`, `--fc-dropdown-shadow` and `--fc-dropdown-border-width` (#317).
+- **Highlighted menu items.** A nav link or dropdown can be highlighted in the accent colour or as a pill, for a sale or a new collection, on desktop and in the phone menu. Host menus pass `highlight:` to `MenuItem` (#292).
+- **Collapsible footer columns on phones.** **Collapse columns on phones** turns each headed footer column into an accordion below 768px; on larger screens every column stays open (#296).
+
 ## [1.42.11] — 2026-12-04
 
 ### Added
