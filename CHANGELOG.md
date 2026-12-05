@@ -5,6 +5,12 @@ All notable changes to FilamentCraft are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.42.15] — 2026-12-05
+
+### Fixed
+
+- **Two sites can keep media files of the same name.** `MediaLibrary::register()` returned `null` for a file when any other site's pages, regions or shared sections mentioned a file with the same name in a different folder, so a host that registers its own paths (a seeder, an import) lost images on the second site. The library now compares the full path. A file another site really uses is still refused. (#366)
+
 ## [1.42.14] — 2026-12-05
 
 Nothing changes until you switch something on. No upgrade command is needed.
