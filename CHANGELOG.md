@@ -5,6 +5,24 @@ All notable changes to FilamentCraft are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.42.16] — 2026-12-05
+
+Existing pages render exactly as before; every new option starts off. No upgrade command is needed.
+
+### Added
+
+- **Show a section on phones only or desktop only.** Every section has a **Visibility** panel with **Show on: All devices / Phones / Desktop**, next to Schedule. It is CSS at the 768px breakpoint (tablets count as desktop), so page caching is unchanged. In the editor a section hidden at the current preview width turns into a slim strip with a **Preview on phone** / **Preview on desktop** button instead of disappearing, and the section list dims it with an eye-slash. Header and footer regions don't have the option. Turn the panel off with `filamentcraft.sections.device_visibility`. (#299)
+- **Show whole product images.** Theme settings › Boxes › **Product images** chooses between **Fill the frame** (today's crop) and **Show whole image**, which fits the full photo on an **Image background** colour (white by default). It covers product cards, the product gallery and its thumbnails, and cart and checkout thumbnails; overlay cards keep filling the frame. The setting ships with the built-in Studio theme; a custom theme adds `EnumButtons::make('product_image_fit')->enum(ProductImageFit::class)->cssVar('--fc-product-img-fit')->default('cover')->required()` and `Color::make('product_image_bg')->cssVar('--fc-product-img-bg')->default('#ffffff')->visibleIf(['product_image_fit' => 'contain'])`. (#286)
+- **Product carousel as a grid.** The product carousel's **Style › Layout** switches between **Carousel** and **Grid**, with desktop **Columns** (2, 3 or 4) and **Columns on phones** (one or two), the same grid as the product listing. (#347)
+- **Gallery slider with text per slide.** Gallery has a **Slider** layout: one slide at a time with dots, the photo and a text panel stacked on phones and side by side from 768px. Each image takes a **Heading**, **Text** and **Button label** next to its link. A new **Ideas Slider** preset starts you off. (#352)
+- **Heading colour in colour schemes.** Each colour scheme has an optional **Headings** colour, for example copper headings on near-black. Left empty (**Same as text**) headings keep the scheme's text colour, and headings over photos and coloured tiles keep their light text. A heading colour set by a theme can be changed per site but not cleared back to the text colour. (#257)
+
+### Upgrade
+
+- **Theme settings hidden by `visibleIf` no longer write their CSS variable.** A custom theme that used `visibleIf` only to tidy the panel, and still read the hidden setting's `cssVar` in CSS, should drop the `visibleIf` or read the variable with a fallback. Built-in themes are unaffected.
+- `visibleIf` now also accepts a list: `->visibleIf(['layout' => ['grid', 'masonry']])` shows the setting when the value is any of them.
+- An `EnumButtons` marked `->required()` renders as a radio group that can't be cleared, without a required asterisk.
+
 ## [1.42.15] — 2026-12-05
 
 ### Fixed
