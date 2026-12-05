@@ -39,7 +39,7 @@ Config `section_definitions`: `enabled` (env `FILAMENTCRAFT_SECTION_DEFINITIONS`
 ## Catalog curation
 
 - `allowSections()` / `withoutSections()` / config `sections.allowed|disabled` are enforced by `isSectionAddable()` on the **editor's insert paths** only. A revision or blueprint written in code can still contain a "hidden" section, and existing instances keep rendering.
-- `withBuiltinSections(false)` **unregisters** the 38 built-ins: stored pages that use them render nothing. Use it only on a fresh install.
+- `withBuiltinSections(false)` **unregisters** the 39 built-ins: stored pages that use them render nothing. Use it only on a fresh install.
 - Hook rules (`hidePresets`, `addPresets`) apply to subclasses of the named section. Setting types are non-final: subclass one and register `settingComponentUsing()` for just the subclass. A render hook that throws renders nothing; hooks are global across panels.
 
 ## Section contract notes
