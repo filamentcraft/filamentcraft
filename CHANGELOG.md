@@ -5,6 +5,15 @@ All notable changes to FilamentCraft are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.42.17] — 2026-12-06
+
+No upgrade command is needed.
+
+### Fixed
+
+- **Self-hosted fonts work when uploads live on S3 or a CDN domain.** Fonts were copied to the uploads disk and linked from there, so with uploads on another domain the browser blocked the font files (no CORS header) and the storefront fell back to a system font. The new `filamentcraft.fonts.disk` setting (`FILAMENTCRAFT_FONTS_DISK`) sends the copies to a disk of their own; set it to `public` (or any disk on the storefront's own domain). Left empty, fonts stay on the uploads disk as before. `php artisan filamentcraft:doctor` now checks the fonts disk exists and, for `public`, that `storage:link` has run. See [Self-hosting fonts](/guide/inputs/font). (#369)
+- **The white-label prefix rewrite no longer drops out of the `web` group.** It was pushed onto the router only, so as soon as anything appended middleware through the HTTP kernel (Laravel Boost does, and so does `bootstrap/app.php`), the kernel rewrote the router's groups and the storefront went back to rendering `fc-`. It is now registered on the kernel as well, once the kernel is built. Hosts that added it to `web` by hand can drop that line or keep it; it is never added twice. (#370)
+
 ## [1.42.16] — 2026-12-05
 
 Existing pages render exactly as before; every new option starts off. No upgrade command is needed.
