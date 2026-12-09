@@ -5,6 +5,19 @@ All notable changes to FilamentCraft are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.42.18] — 2026-12-09
+
+No upgrade command is needed.
+
+### Fixed
+
+- **The header section's Stick to top works on its own.** With the theme's **Sticky on scroll** off, a header section set to **Stick to top on scroll** scrolled away with the page, because the page chrome around it was exactly as tall as the header. The header now stays pinned, and so does **While pinned › Show on scroll up**. The announcement bar still scrolls away unless the theme pins it. With the theme setting on, nothing changes. (#359)
+- **A white-label storefront's site script no longer names `FilamentCraftIslands`.** With `storefront.prefix` set, the renamed site script reads its islands from `window.<Namespace>Islands` (for example `window.SewIslands`), so the bundle carries no FilamentCraft name at all. Island bundles that push to `window.FilamentCraftIslands` keep working: on sites with an islands entry, the page adds a small inline script that links the two names, with your CSP nonce. (#371)
+
+### Upgrade
+
+- White-label storefronts: run `php artisan filamentcraft:storefront-assets` on deploy to rebuild the renamed bundle; `filamentcraft:doctor` flags it until you do.
+
 ## [1.42.17] — 2026-12-06
 
 No upgrade command is needed.
