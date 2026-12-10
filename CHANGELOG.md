@@ -5,6 +5,30 @@ All notable changes to FilamentCraft are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+## [1.42.19] — 2026-12-10
+
+Nothing changes until a panel opts in with `->mcp()`, and no new package is installed. No upgrade command is needed unless you turn the MCP server on.
+
+### Added
+
+- **Connect your own AI agent to a site (MCP).** Add `->mcp()` to a panel's `FilamentCraftPlugin` (or `->mcp(fn ($user, $site) => …)` to offer it to some users only) and each site gets an MCP endpoint at `filamentcraft/mcp/<site-id>`. Site owners create a token on the new **AI agents** page, paste the ready-made line into Claude Code, Cursor, VS Code or Claude Desktop, and their agent can read the site, find sections and build pages. Agent pages stay drafts until a person publishes them, page history shows `AI agent (<name>)`, and an edit based on an old revision is refused. Tokens are bound to one site, user and panel, so they work in multi-tenant panels. Developers set the ceiling with `filamentcraft.mcp.abilities` or `->mcpAbilities()` and narrow it with `->mcpAbilitiesFor()`, `->mcpCanManageConnections()`, `->mcpInstructions()` and `->mcpLimits()`, all per panel. Tokens can also be issued with `php artisan filamentcraft:mcp-token` and listed or revoked with `filamentcraft:mcp-tokens`. See [AI Agents (MCP)](https://filamentcraft.dev/guide/ai-agents-mcp).
+- **Agents can see their work.** The `screenshot_page` tool returns an image of a page draft, or of one section, on desktop, tablet or mobile, in any locale. It renders with Browsershot when `spatie/browsershot` is installed, with Cloudflare Browser Rendering (`FILAMENTCRAFT_MCP_SCREENSHOTS=cloudflare`, no Node or Chrome needed), or with your own `->mcpScreenshotsUsing(fn (ScreenshotRequest $shot) => …)`. Without a renderer the tool stays hidden.
+- **Choose which tools agents get.** `->mcpTools(only: [...], except: [...])` turns tools on and off per panel by name, class or `McpToolGroup`, and either list can be a closure that gets the user and site. `filamentcraft.mcp.tools.except` turns tools off on every panel. `php artisan filamentcraft:mcp-tools` lists each panel's tools and why any is off, and the doctor flags names that match no tool.
+- **Build your own tools.** `php artisan make:filamentcraft-mcp-tool StockLevels` scaffolds one, `->mcpTool(StockLevels::class)` (or `filamentcraft.mcp.tools.custom`) adds it, and a tool named like a built-in one replaces it. Tools run inside the connection's site and user, check their permission and show up in the **Activity** table.
+
+### Fixed
+
+- **Laravel 11: sitemaps work again.** Building `sitemap.xml` called a Laravel 12-only form of `Request::clearResolvedInstance()` and failed with an `ArgumentCountError` on Laravel 11.
+- **Laravel 11: `<x-filamentcraft::layout>` without a `:site` prop works.** Laravel 11 fills a missing `:site` prop with an empty, unsaved `Site`, so the layout skipped the bound or resolved site and failed with "Attempt to read property "id" on null". An unsaved site now counts as not passed.
+
+### Upgrade
+
+- **To turn the MCP server on**, run `composer require laravel/mcp` (1.1.2 or newer, Laravel 11.47 or newer), add `->mcp()` to the panel's plugin, and run `php artisan filamentcraft:upgrade` to create the `filamentcraft_mcp_connections` and `filamentcraft_mcp_activity` tables. `laravel/mcp` is optional, so `composer update` doesn't pull it in.
+- **Laravel Boost 1.x** pins `laravel/mcp` 0.x, which the MCP server doesn't speak. Update both with `composer require laravel/mcp laravel/boost:^2.9 -W`. `php artisan filamentcraft:doctor` names the version it found.
+- **Screenshots** need a renderer: `composer require spatie/browsershot` with Puppeteer, or the Cloudflare driver. Without one, `screenshot_page` stays hidden.
+
 ## [1.42.18] — 2026-12-09
 
 No upgrade command is needed.
