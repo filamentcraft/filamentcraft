@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.42.20] — 2026-12-10
+
+No upgrade command is needed.
+
+### Fixed
+
+- **The AI agents "Publish" permission says what it does.** It promised to publish pages, but no agent tool publishes a page: it only lets an agent change the header, footer and announcement bar, which go live at once. It is now labelled **Change header and footer**, with that description, in every language. The **Publishing** tool group now says it is for your own tools that publish changes. Nothing changes in what a connection may do.
+- **Checking a page's translated slug no longer reads the page id as a query operator.** It used the two-argument `whereNot()` that Laravel advisory [GHSA-4829-mfp9-g3rr](https://github.com/laravel/framework/security/advisories/GHSA-4829-mfp9-g3rr) covers; it now compares with an explicit `!=`.
+- **Installing `laravel/mcp` is blocked by Composer.** Advisory [PKSA-88pq-9bwm-q4nh](https://github.com/laravel/mcp/security/advisories/GHSA-m25c-38v7-94p8) covers every `laravel/mcp` release and has no fix yet. It affects the MCP client's OAuth discovery; FilamentCraft runs the MCP server and never uses the client. To turn the MCP server on, first run `composer config --merge --json audit.ignore '{"PKSA-88pq-9bwm-q4nh": "laravel/mcp client only"}'`, then `composer require laravel/mcp`. On Laravel 11, which can only use `laravel/mcp` 1.1.x, also add `PKSA-dy2g-9q4m-kp74` (a client redirect advisory fixed in 1.2.1, which needs Laravel 12.41+). Apps already on `laravel/mcp` need the same line before their next `composer update`.
+
 ## [1.42.19] — 2026-12-10
 
 Nothing changes until a panel opts in with `->mcp()`, and no new package is installed. No upgrade command is needed unless you turn the MCP server on.
