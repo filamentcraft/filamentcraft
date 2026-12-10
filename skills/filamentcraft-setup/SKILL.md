@@ -99,7 +99,7 @@ FilamentCraftPlugin::make()
 
 ## Connect an AI agent via MCP
 
-- Turn it on per panel with `FilamentCraftPlugin::make()->mcp()`, or `->mcp(fn ($user, $site) => ...)` for some users only; `composer require laravel/mcp` (1.1.2+, Laravel 11.47+; with Boost, Boost 2.9+), then `php artisan filamentcraft:upgrade`. `FILAMENTCRAFT_MCP_ENABLED=false` is a kill switch over every panel.
+- Turn it on per panel with `FilamentCraftPlugin::make()->mcp()`, or `->mcp(fn ($user, $site) => ...)` for some users only; `composer require laravel/mcp` (1.1.2+, Laravel 11.47+; with Boost, Boost 2.9+; Composer blocks it over client-only advisory PKSA-88pq-9bwm-q4nh, so first run `composer config --merge --json audit.ignore '{"PKSA-88pq-9bwm-q4nh": "laravel/mcp client only"}'`; on Laravel 11 also add `PKSA-dy2g-9q4m-kp74`), then `php artisan filamentcraft:upgrade`. `FILAMENTCRAFT_MCP_ENABLED=false` is a kill switch over every panel.
 - Site owners open **AI agents** in the panel, create a token and paste the Claude Code / Cursor / VS Code line it shows. Or issue one in code: `php artisan filamentcraft:mcp-token <site> --user=<id> --abilities=read,draft`.
 - The endpoint is `filamentcraft/mcp/<site-id>`; a token only works for its own site, user and panel. Agent pages are drafts until a person publishes them.
 - Set the ceiling in `filamentcraft.mcp.abilities` (Design and Publish change the live site) and narrow it with `->mcpAbilitiesFor(fn ($user, $site) => [...])`. Turn tools off with `->mcpTools(only: [...], except: [...])` (names, classes or `McpToolGroup` cases, or a closure of user and site); `php artisan filamentcraft:mcp-tools` shows the result.
