@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.42.21] — 2026-12-11
+
+No upgrade command is needed.
+
+### Fixed
+
+- **Editing a section no longer fails when the editor sends all its settings at once.** On Livewire 4 an update that replaced a section's whole settings form, instead of one field, crashed the settings panel and the section builder with a `TypeError`, and the edit was lost. Both now save every field from that update.
+
 ## [1.42.20] — 2026-12-10
 
 No upgrade command is needed.
