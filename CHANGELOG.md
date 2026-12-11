@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.42.22] — 2026-12-11
+
+No upgrade command is needed.
+
+### Changed
+
+- **`laravel/mcp` installs without an extra step again.** Advisory PKSA-88pq-9bwm-q4nh now only covers `laravel/mcp` below 1.1.0, so on Laravel 12 and 13 `composer require laravel/mcp` works as is, and the `audit.ignore` line from 1.42.20 is no longer needed. You can remove it from your `composer.json`. On Laravel 11, which stays on `laravel/mcp` 1.1.2, keep the `PKSA-dy2g-9q4m-kp74` line from the [install steps](https://filamentcraft.dev/guide/ai-agents-mcp#enable-it).
+
 ## [1.42.21] — 2026-12-11
 
 No upgrade command is needed.
