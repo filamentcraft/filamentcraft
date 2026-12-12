@@ -14,7 +14,7 @@ Use this for anything from 3 to 50 presets that share structure: "one preset per
 
 ## Why one parameterized class
 
-The four built-in presets were hand-written: 39 sections times four variants, bundled photos and logos. Copying that per business type is weeks of work and 20 copies of the same 300 lines that drift apart. A host app that shipped 13 presets did this instead: **one enum, one preset class that takes the enum, shared page builders**. Adding a preset is then one enum case, one ~20-line home page, a block of copy and three photos.
+The four built-in presets were hand-written: 40 sections times four variants, bundled photos and logos. Copying that per business type is weeks of work and 20 copies of the same 300 lines that drift apart. A host app that shipped 13 presets did this instead: **one enum, one preset class that takes the enum, shared page builders**. Adding a preset is then one enum case, one ~20-line home page, a block of copy and three photos.
 
 ## Get the table first
 
