@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.42.23] — 2026-12-12
+
+No upgrade command is needed. White-label storefronts: run `php artisan filamentcraft:storefront-assets` on deploy so the renamed bundle gets the new styles.
+
+### Added
+
+- **Space above and below, per section.** A new **Spacing** panel sets **Space above** and **Space below** separately for any page section with a density setting, each on one compact row: Auto, None, Small, Medium or Large. Auto shows the density it follows. Auto keeps what Density gives today, so existing pages look the same. Turn it off with `filamentcraft.sections.spacing`.
+- **Text size in Rich text.** Density no longer changes the text size in Rich text; the new **Text size** setting (small, medium, large) does. Rich text sections set to Compact or Airy density now show medium text; set **Text size** to Small to keep the old compact look.
+- **Columns on phones** for the section builder's Columns and Masonry, and for Gallery in the grid layout: one (the default) or two side by side.
+- **Frame for the Hero image.** Turn **Frame** off and an image beside or below the hero text shows edge to edge, without its card.
+- **Image section.** One photo between sections, full width or inside the page, in 21:9, 16:9, 4:3, square or its own shape, with a caption and alt text. A full-width photo starts with no space above or below, so it meets the sections around it; 21:9 shows as 16:9 on phones.
+- **Image frame in Image + text.** The look knob sets the image to 16:9, 4:3, square or portrait on phones and desktop, or hides it. Left on the theme default, the image keeps today's 4:3 on phones and 5:6 on desktop.
+
 ## [1.42.22] — 2026-12-11
 
 No upgrade command is needed.
