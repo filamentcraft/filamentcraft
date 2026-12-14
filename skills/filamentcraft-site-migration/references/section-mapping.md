@@ -218,8 +218,8 @@ site header.
 
 - copy: brand_text, brand_logo (image), cta_label, cta_url (link)
 - Set `cta_enabled: true` whenever you fill the CTA fields, and `false` to hide the button (the schema default and presets are `true`, but an explicit value survives a later preset or default change).
-- options: cta_enabled (Toggle); show_locale_switcher (Toggle); show_scheme_toggle (Toggle); scheme_toggle_placement=inline|floating; alignment=split|centered|compact; sticky (Toggle); show_border (Toggle); show_mobile_nav (Toggle); mobile_nav_style=docked|floating; mobile_nav_labels=always|active|hidden; mobile_nav_hide_on_scroll (checkbox); mobile_nav_menu (checkbox); mobile_nav_cta (checkbox); mobile_nav_cta_icon (icon); shape=clean|contained|layered|wireframe; density=compact|comfortable|airy
-- blocks: nav-link: label, url (link), placement=everywhere|header|bottom_bar, icon (icon) · nav-dropdown: label, links (link_list), url (link) · nav-categories: label, depth=1|2|3, url (link)
+- options: cta_enabled (Toggle); show_locale_switcher (Toggle); show_scheme_toggle (Toggle); scheme_toggle_placement=inline|floating; alignment=split|centered|compact|stacked|two_row|logo_center_split; menu_bar_full_width (checkbox, two_row only) + menu_bar_scheme (color scheme); cta_mobile=menu|bar; sticky (Toggle); show_border (Toggle); show_mobile_nav (Toggle); mobile_nav_style=docked|floating; mobile_nav_labels=always|active|hidden; mobile_nav_hide_on_scroll (checkbox); mobile_nav_menu (checkbox); mobile_nav_cta (checkbox); mobile_nav_cta_icon (icon); shape=clean|contained|layered|wireframe; density=compact|comfortable|airy
+- blocks: nav-link: label, url (link), placement=everywhere|header|bottom_bar, icon (icon) · nav-dropdown: label, links (link_list), url (link) · nav-categories: label, depth=1|2|3, url (link) · nav-tile: title, text, image (image), url (link), placed right after the dropdown or category menu it belongs to
 
 ### `hero`
 opening statement: headline, subheading, buttons, up to three proof facts.

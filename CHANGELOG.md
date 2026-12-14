@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.42.24] — 2026-12-14
+
+No upgrade command is needed. White-label storefronts: run `php artisan filamentcraft:storefront-assets` on deploy so the renamed bundle gets the new styles and scripts.
+
+### Added
+
+- **Full-width menu bar.** With the header's **Two rows** layout, tick **Menu on a full-width bar** and the menu's row runs across the whole screen in its own **Menu bar color scheme**, like a shop's coloured category bar under the logo. Dropdowns and category columns still open under their item and stay inside the screen. Phones keep the menu button. Off by default, so existing headers look the same.
+- **Menu tiles.** Add **Menu tile** blocks right after a **Dropdown** or **Category menu** and its dropdown shows them beside the links, each with an image, a title, an optional short line and a link, for a sale or a new collection. On phones they show as compact rows under the menu's links. Host menus pass them with `MenuItem`'s new `tiles` argument (`FilamentCraft\Navigation\MenuTile`).
+- **Button on phones.** Set the header's new **Button on phones** to **In the header bar** and the call to action stays visible on phones between the logo and the menu button, in a compact size, with either phone layout. To make room, the language switcher moves into the phone menu, which already lists the languages. The default, **In the menu**, keeps today's behaviour.
+- **Lightbox for photos.** Turn on **Open images in a lightbox** in Gallery, or **Open in a lightbox** in Image and Image + text, and a tapped photo opens large over the page with its caption, an "n / total" counter and previous / next buttons. Visitors swipe or use the arrow keys to move and close it with Esc, the close button or a tap beside the photo; focus returns to the photo they opened and the page behind stays still. Previous and next swap sides in right-to-left languages. Off by default, so gallery images keep following their links until you turn it on.
+- **Star ratings in Testimonials.** Each quote has a **Rating** from 5 stars to 1 star. A rated quote shows its stars where the quote mark was, in every layout, and screen readers hear "4 out of 5 stars". Quotes left on **No stars** look as before.
+- **Text link buttons.** The **Buttons** look knob gets a **Text link** option next to Solid, Outline and Soft: the button becomes a quiet underlined link in the primary colour. It works in every section with the knob, Image + text included.
+- **Form without its box.** Turn off **Box around the form** and the fields sit straight on the page, lined up with the heading, without the card and its padding. On by default.
+- **Entrance animation on scroll.** Sections now animate when they scroll into view instead of all at once on page load, once each. A new **Animation** panel picks **Entrance animation** per section (None, Fade, Fade up or Zoom in), and the theme's **General › Entrance animation** sets the site default (Fade up, as before). Reduced-motion visitors see no animation, content is never hidden when JavaScript is off, and the editor shows every section without waiting. Turn the panel off with `filamentcraft.sections.entrance`.
+
 ## [1.42.23] — 2026-12-12
 
 No upgrade command is needed. White-label storefronts: run `php artisan filamentcraft:storefront-assets` on deploy so the renamed bundle gets the new styles.
