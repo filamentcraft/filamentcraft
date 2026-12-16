@@ -7,6 +7,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.42.25] — 2026-12-15
+
+Run `php artisan filamentcraft:upgrade`. Every new feature is off until you use it, so sites render as before.
+
+### Added
+
+- **Schedule a page to publish or unpublish.** The Publish button has a menu with **Schedule…**: pick a date and time and the page goes live then, exactly as it was when you scheduled it. Edits you make afterwards stay a draft until you update the schedule or publish. An optional **Unpublish on** date takes the page offline. The topbar shows the next scheduled date; click it to change or cancel. Publishing now cancels a pending publish. Times use Filament's timezone, like section schedules. See [Scheduling a page](/guide/editor#page-scheduling).
+- **`filamentcraft:publish-scheduled`** runs every minute on the Laravel scheduler (turn that off with `filamentcraft.page_scheduling.auto_register`). Without a scheduler cron, a visit to the site publishes what is due (`page_scheduling.lazy`). A scheduled publish fires `TemplatePublished`, so the cache, sitemap and IndexNow follow as they do for a manual publish. `filamentcraft:doctor` warns when scheduled pages are overdue or the command is not running.
+- **`TemplateUnpublished` event**, fired whenever a page goes back to draft, scheduled or by hand. The site's cached sections and sitemap are cleared on it.
+- **Draft API:** `PageDraft::schedule()`, `PageScheduler::schedule()` / `cancel()`, and `publishAt` / `unpublishAt` on `PageSummary`.
+- **Password-protected and members-only pages.** Page settings and the Templates resource gain an **Access** tab: keep a page **Public**, give it a **Password**, or make it **Members only**. Visitors meet a lock page inside the site's own header, footer and theme, in their language, and it shows nothing from the page itself. A password opens the page for the rest of the browser session; changing it locks everyone out again. Protected pages leave the sitemap, `llms.txt`, IndexNow and `hreflang`, and are served `noindex` with `Cache-Control: private, no-store`. Duplicates keep the lock; exports carry the mode but never the password. See [Page Access](/guide/page-access).
+- **Password guesses are limited per visitor and per page.** 5 attempts per page and IP address in 60 seconds, and 50 attempts per page from all visitors in 10 minutes (`filamentcraft.access.*`). New passwords need at least 8 characters. A bundle with a protected page, imported into an app that has not run the upgrade, comes in as a draft with a warning.
+- **`pageAccessUsing()` and `membersLoginUrl()`** decide who is a member and where guests sign in (`FilamentCraftPlugin` or the `FilamentCraft` facade). Without a resolver, members-only pages stay locked for everyone, and a resolver that throws denies. The lock is enforced in `TemplateRenderer::render()`, so host controllers that render pages are covered too. New `PageUnlocked` and `PageUnlockFailed` events, `filamentcraft.access` config, `Template::isProtected()` and `->protected()` scope, and `access` on `PageSummary`. `filamentcraft:doctor` warns about pages nobody can open.
+- **Cookie consent banner.** Editor › Site settings › **Cookie consent** turns on a banner with **Accept all**, **Reject all** and **Customise** (Necessary, Analytics, Marketing), as a full-width bar or a corner box, in any colour scheme. Reject sits next to Accept with the same style, nothing is ticked in advance, and a floating button or any link to `#cookie-settings` reopens the choices. Wording follows the page language (eight languages ship, others are filled in the editor per language) and RTL. The choice is stored in a first-party cookie per site, so pages stay cacheable. See [Cookie Consent](/guide/cookie-consent).
+- **Scripts that wait for consent.** Tag a script with a category and it stays inert until the visitor allows it: `extra_scripts` entries take `['src' => …, 'consent' => 'analytics']`, `FilamentCraftPlugin::script($url, consent: ConsentCategory::Analytics)`, and `<x-filamentcraft::consent-script category="marketing">` wraps a URL or inline code. Iframes take `data-fc-consent` with `data-fc-src`. In the editor canvas tagged scripts never run.
+- **Google Consent Mode v2.** On by default with the banner: denied defaults before any Google tag, an update on every choice. The JavaScript API `window.FilamentCraftConsent` and the `filamentcraft:consent` event let host code react, for example to keep a consent log.
+- `FILAMENTCRAFT_CONSENT_DEFAULT=true` turns the banner on for every site that has not chosen. `filamentcraft:doctor` warns about a banner with `site_js_enabled` off, scripts tagged with a category no banner offers, and layout views published before this release.
+- **History for headers, footers and shared sections.** The clock icon now works while you edit a header, footer, announcement bar or shared section: every save is a version, grouped by day with who saved it and what changed, and you can preview any of them in the language you are editing. **Restore this version** loads it into the editor; save to put it live, or press Undo to get your draft back. Autosaves by one person within ten minutes count as one version and never overwrite a version saved by hand. The first save after upgrading also keeps the content it replaced. Imports, theme presets, translations and link fixes after a page rename leave a version too. The newest 50 versions are kept per header, footer or shared section (`filamentcraft.regions.history`; `null` keeps all, `0` turns history off). `filamentcraft:doctor` reports when the table is missing.
+
+Not included yet in cookie consent: a server-side consent log, a PHP cookie reader, geo-targeting, Global Privacy Control, deleting third-party cookies on withdrawal, and gating the built-in video and map embeds.
+
+### Fixed
+
+- **The storefront cart's `return` field rejects `/\host`.** Browsers read it as a link to another site, so the local-only check now refuses it too.
+
+### Upgrade
+
+- Run `php artisan filamentcraft:upgrade`. It adds the schedule and access columns to pages and one new table, `filamentcraft_section_group_revisions`. Until then the Schedule option, the Access tab and the History button for headers and footers stay hidden, and everything else works as before.
+- `HoldsSections` gains `revisions(): HasMany`. Classes that implement it through the `StoresSections` trait get it for free.
+- Hosts that published `renderer/layout.blade.php` or `components/layout.blade.php` re-publish them (`php artisan vendor:publish --tag=filamentcraft-views --force`) and re-apply their edits; until then no banner shows.
+
 ## [1.42.24] — 2026-12-14
 
 No upgrade command is needed. White-label storefronts: run `php artisan filamentcraft:storefront-assets` on deploy so the renamed bundle gets the new styles and scripts.
