@@ -1,6 +1,6 @@
 # Header, footer, announcement bar and menus
 
-Regions are `FilamentCraft\Models\Region` rows: one per site and `name`, created lazily (a blueprint that declares the region, an import, or the editor opening it; a missing row renders nothing, so never `firstOrFail()`) (`RegionName::Header`, `Footer`, `Announcement`), holding the same per-locale section payload as a page (without page settings). They have **no draft and no history: saving is publishing**. Only names in `filamentcraft.regions.enabled` render (default header and footer; add `'announcement'` to show the bar).
+Regions are `FilamentCraft\Models\Region` rows: one per site and `name`, created lazily (a blueprint that declares the region, an import, or the editor opening it; a missing row renders nothing, so never `firstOrFail()`) (`RegionName::Header`, `Footer`, `Announcement`), holding the same per-locale section payload as a page (without page settings). They have **no draft: saving is publishing**. Each save that changes `sections_json` is kept as a `SectionGroupRevision` (`$region->revisions()`, newest 50 by default, `filamentcraft.regions.history`), so the editor's History can restore it; wrap a write in `app(SectionGroupHistory::class)->with(fn () => ..., summary: '...')` to label it. Only names in `filamentcraft.regions.enabled` render (default header and footer; add `'announcement'` to show the bar).
 
 ## Edit a region
 
@@ -96,7 +96,7 @@ Translate `text` and `cta_label` per locale before saving. Section scheduling (`
 
 `FilamentCraft\Models\SharedSection` (table `filamentcraft_shared_sections`, swap via `filamentcraft.models.shared_section`) holds one section payload per site that pages and regions place by reference (a `shared-section` slice with `settings.shared_id`). Created in the editor with **Save as shared section** (copied into every site locale, the original becomes a reference); inserted from the **Shared** group of the add-section picker.
 
-- Editing happens in the editor's `?shared={id}` mode. Save is publishing (no draft, no history), flushes the site cache and shows how many pages it affects.
+- Editing happens in the editor's `?shared={id}` mode. Save is publishing (no draft; each save is kept in History), flushes the site cache and shows how many pages it affects.
 - **Detach** turns one placement back into a regular section. `DeleteSharedSection` refuses while `SharedSections::usageCount()` is above zero, so detach first.
 - Hidden and scheduled inner sections are respected wherever it is placed; works on dynamic templates and variants.
 - Export writes `shared_sections.json`. Import always adds rows, remaps references on pages, history and regions, and nulls a reference whose section is not in the bundle.
