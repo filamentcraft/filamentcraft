@@ -46,6 +46,8 @@ Extract the source site's tokens first (the `filamentcraft-site-migration` skill
 | input radius | `input_border_radius` (0–24) |
 | main container `max-width` | `container_max_width` (960–1600) |
 | desktop vertical padding between sections, P | `section_spacing` ≈ P / 1.5 (default density is 1.5× on desktop) |
+| tight sections (shops, dense pages) | `section_rhythm` = `tight` |
+| side padding of the content, M mobile / D desktop | `page_gutter` = M, `page_gutter_desktop` = D |
 | h1 size relative to the default | `heading_scale` (1–2) |
 
 ```php

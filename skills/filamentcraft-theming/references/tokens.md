@@ -42,7 +42,10 @@ Stored on `Site.settings_json[<id>]`. Out-of-range values render the default.
 | `box_border_width` | Range px | `--box-border-width` | 1 | 0–3 |
 | `box_padding` | Range px | `--box-padding` | 24 | 8–32 |
 | `container_max_width` | Range px | `--container-max` | 1280 | 960–1600 |
-| `section_spacing` | Range px | `--section-spacing` | 64 | 32–128 |
+| `section_spacing` | Range px | `--section-spacing` | 64 | 16–128 |
+| `section_rhythm` | EnumButtons | `--fc-rhythm-tight` | `standard` | `standard` (0), `tight` (1) |
+| `page_gutter` | Range px | `--fc-gutter` | 24 | 8–48 (below 1024px) |
+| `page_gutter_desktop` | Range px | `--fc-gutter-lg` | 32 | 8–96 (from 1024px) |
 | `social_facebook` … `social_tiktok` | Link | | | |
 | `header_layout` | Select | | `logo-left` | `centered`, `logo-left`, `transparent` |
 | `header_sticky` | Checkbox | | true | |
@@ -59,7 +62,8 @@ Stored on `Site.settings_json[<id>]`. Out-of-range values render the default.
 - `.fc-btn`: `--button-radius`, `--button-py`, `--button-px`, `--button-text-transform`, `--button-tracking`. Variants `.fc-btn-primary` (primary / on-primary), `.fc-btn-secondary`, `.fc-btn-outline`, `.fc-btn-text`; sizes `fc-btn-sm`, `fc-btn-lg`, `fc-btn-block`.
 - `.fc-box`: `--box-radius`, `--box-padding`; `.fc-box-border` uses `--box-border-width`. Media frames and many surfaces reuse `--box-radius`.
 - `.fc-input`: `--input-height`, `--input-border-width`, `--input-radius`.
-- Section density `compact` / `comfortable` / `airy` multiplies `--section-spacing` by 0.75 / 1 / 1.25 on mobile and 1 / 1.5 / 2 from 640px up.
+- Section density `compact` / `comfortable` / `airy` multiplies `--section-spacing` by 0.75 / 1 / 1.25 on mobile and 1 / 1.5 / 2 from 640px up. With `section_rhythm` tight: 0.5 / 0.5 / 0.75 on mobile and 0.5 / 0.75 / 1.25 from 640px. The per-section `small` step is 0.5 everywhere.
+- `.fc-gutter` (side padding of every built-in section): `--fc-gutter`, and `--fc-gutter-lg` from 1024px.
 - Card shadows are deliberately flat. Depth comes only from `.fc-elevate-1/2/3`, and `.fc-glow` and the decorative mesh/dots backgrounds are hidden.
 
 ## Per-section look knobs
