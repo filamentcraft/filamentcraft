@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.42.26] — 2026-12-16
+
+No upgrade command is needed. White-label storefronts: run `php artisan filamentcraft:storefront-assets` on deploy so the renamed bundle gets the new styles.
+
+### Added
+
+- **Spacing scale.** The theme's **General** settings have **Spacing scale**: **Standard** keeps today's space between sections, **Tight** brings every section closer together for shops and busy pages (on desktop, two Comfortable sections sit 0.75× **Section spacing** apart per side instead of 1.5×). Each section's **Space above** and **Space below** still win.
+- **Pixels in the Spacing panel.** Every step in a section's **Space above** and **Space below** shows the pixels it gives on desktop and on phones, and **Auto** names its density with its pixels, all from the site's own theme settings.
+- **Side padding.** Two theme settings under **General** set the space between the screen edge and every section's content: **Side padding on phones and tablets** (24 px) and **Side padding on desktop** (32 px, from 1024 px wide). Built-in sections now use the `fc-gutter` class for it.
+- **Section spacing** goes down to 16 px.
+
+### Changed
+
+- **Small is half the section spacing.** The **Small** step under **Space above** and **Space below** now gives 0.5× **Section spacing** on every screen (32 px at the default), so it is smaller than any density. Before, it matched Compact. Sections set to Small since 1.42.23 get less space.
+
+### Fixed
+
+- **The menu icon on phones has the same colour as search and cart.** It was drawn at 70 % strength.
+
+### Upgrade
+
+- Custom CSS that changed `.px-6` to set the side padding no longer reaches built-in sections. Use the new **Side padding** settings instead. Views published from an older release keep `px-6 lg:px-8`, which still works.
+
+
 ## [1.42.25] — 2026-12-15
 
 Run `php artisan filamentcraft:upgrade`. Every new feature is off until you use it, so sites render as before.
