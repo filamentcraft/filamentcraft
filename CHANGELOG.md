@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.42.27] — 2026-12-17
+
+No upgrade command is needed.
+
+### Added
+
+- **Header items.** The header has two new blocks: **Text item** (text, icon and link) and **Image item** (a badge or logo with a link and a height). Each one goes at the start, centre or end of a top bar above the header or a bottom bar below it, or in the header next to the buttons, and can show on all screens, desktop only or phones only. Each bar has its own colour scheme (**Top bar color scheme**, **Bottom bar color scheme**). On phones, items placed in the header row are hidden.
+- **Header search.** Switch on **Show a search icon** in the header and the icon opens a field that sends `?q=` to the storefront's shop page, or to a page you pick.
+- **Rotating announcements.** The Announcement Bar takes **Extra message** blocks, each with its own icon, text and link. With more than one message the bar rotates through them (**Seconds per message**, 3–12 s, default 5) with previous and next buttons, and pauses on hover, focus and reduced motion. Selecting a message in the editor shows it in the preview.
+
 ## [1.42.26] — 2026-12-16
 
 No upgrade command is needed. White-label storefronts: run `php artisan filamentcraft:storefront-assets` on deploy so the renamed bundle gets the new styles.
