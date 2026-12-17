@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.42.28] — 2026-12-17
+
+No upgrade command is needed. Run `php artisan filament:assets` on deploy, as after every update.
+
+### Added
+
+- **Connect an AI agent from the editor.** The editor's settings menu has **Connect an AI agent**: name the agent, pick what it may do, and the token and setup snippets open in the same modal, without leaving the page. The AI assistant has the same entry in its header and, when no AI key is set, in its empty state. **Manage all agents** in the modal opens the AI agents page.
+- **Choose where people connect agents.** `->mcpSurfaces(McpSurface::Page, McpSurface::Editor)` on the plugin, or `filamentcraft.mcp.ui.surfaces`, picks the AI agents page, the editor modal or both. Both is the default. With the editor modal off, the settings menu links to the page as before.
+- **Name the MCP server.** `->mcpName('Acme Studio')` or `->mcpName(fn (Site $site): string => ...)` on the plugin, or `filamentcraft.mcp.name`, sets the name agents show for the server. The setup snippets use it as the server key (`Acme Studio` becomes `acme-studio`).
+- **Copy buttons on the token screen.** Token, server URL and every setup snippet have a **Copy** button that copies plain text and confirms with **Copied**.
+
+### Changed
+
+- **The MCP server is named after the site.** Without `mcpName()` the server takes the site's name instead of `FilamentCraft`, and new setup snippets use it as the server key (`cascade-coffee` instead of `filamentcraft`), so someone who connects several sites can tell them apart. Agents that are already connected keep working. Call `->mcpName('FilamentCraft')` to keep the old name.
+
+### Fixed
+
+- **Copying the token or URL no longer copies HTML.** The copy icons on the token screen copied `<span dir="ltr" ...>` markup around the value.
+
 ## [1.42.27] — 2026-12-17
 
 No upgrade command is needed.
