@@ -144,7 +144,8 @@ latest posts or news cards.
 slim highlighted message bar.
 
 - copy: text, cta_label, cta_url (link)
-- options: icon (icon); style=bar|floating; tone=brand|surface; dismissible (checkbox)
+- options: icon (icon); style=bar|floating; tone=brand|surface; dismissible (checkbox); rotate_seconds (3-12)
+- blocks: message: icon (icon), text, cta_label, cta_url (link). With one or more message blocks the bar rotates through its own message and each block
 
 ### `bento`
 mosaic of differently sized tiles for a handful of highlights.
@@ -218,8 +219,8 @@ site header.
 
 - copy: brand_text, brand_logo (image), cta_label, cta_url (link)
 - Set `cta_enabled: true` whenever you fill the CTA fields, and `false` to hide the button (the schema default and presets are `true`, but an explicit value survives a later preset or default change).
-- options: cta_enabled (Toggle); show_locale_switcher (Toggle); show_scheme_toggle (Toggle); scheme_toggle_placement=inline|floating; alignment=split|centered|compact|stacked|two_row|logo_center_split; menu_bar_full_width (checkbox, two_row only) + menu_bar_scheme (color scheme); cta_mobile=menu|bar; sticky (Toggle); show_border (Toggle); show_mobile_nav (Toggle); mobile_nav_style=docked|floating; mobile_nav_labels=always|active|hidden; mobile_nav_hide_on_scroll (checkbox); mobile_nav_menu (checkbox); mobile_nav_cta (checkbox); mobile_nav_cta_icon (icon); shape=clean|contained|layered|wireframe; density=compact|comfortable|airy
-- blocks: nav-link: label, url (link), placement=everywhere|header|bottom_bar, icon (icon) · nav-dropdown: label, links (link_list), url (link) · nav-categories: label, depth=1|2|3, url (link) · nav-tile: title, text, image (image), url (link), placed right after the dropdown or category menu it belongs to
+- options: cta_enabled (Toggle); show_locale_switcher (Toggle); show_scheme_toggle (Toggle); scheme_toggle_placement=inline|floating; alignment=split|centered|compact|stacked|two_row|logo_center_split; menu_bar_full_width (checkbox, two_row only) + menu_bar_scheme (color scheme); cta_mobile=menu|bar; sticky (Toggle); show_border (Toggle); show_mobile_nav (Toggle); mobile_nav_style=docked|floating; mobile_nav_labels=always|active|hidden; mobile_nav_hide_on_scroll (checkbox); mobile_nav_menu (checkbox); mobile_nav_cta (checkbox); mobile_nav_cta_icon (icon); shape=clean|contained|layered|wireframe; density=compact|comfortable|airy; top_bar_scheme + bottom_bar_scheme (color scheme); show_search (Toggle) + search_url (link, defaults to the storefront shop page)
+- blocks: nav-link: label, url (link), placement=everywhere|header|bottom_bar, icon (icon) · nav-dropdown: label, links (link_list), url (link) · nav-categories: label, depth=1|2|3, url (link) · nav-tile: title, text, image (image), url (link), placed right after the dropdown or category menu it belongs to · header-text: text, icon (icon), url (link), place, show_on=all|desktop|mobile · header-image: image (image), alt, url (link), height (16-80), place, show_on. place=top_start|top_center|top_end|header|bottom_start|bottom_center|bottom_end (top or bottom bar slot, or the header row next to the buttons); these items never join the menu
 
 ### `hero`
 opening statement: headline, subheading, buttons, up to three proof facts.
