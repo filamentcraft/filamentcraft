@@ -7,6 +7,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.42.29] — 2026-12-18
+
+Run `php artisan filamentcraft:upgrade` after updating: this release adds columns for header and footer drafts, connection limits and the agent change log. Run `php artisan filament:assets` on deploy, as after every update.
+
+### Added
+
+- **AI agents can do the rest of the job.** The MCP server grows from 13 to 53 tools. An agent can now edit the header, footer and menu links, set page SEO and audit it, copy or AI-translate a page into another language, browse and add media, read page history and restore a version, publish and unpublish pages, duplicate, rename and delete pages, schedule a section, manage redirects, change site settings, take and restore site snapshots, create color schemes, propose fonts, build no-code section types, read form submissions, and check a page for broken links, missing alt text and mixed languages.
+- **Header and footer drafts.** `edit_region` saves a draft that visitors do not see. It needs only **Write drafts**. A person puts it live from **AI agents → Waiting for you**, or an agent with **Publish** calls `publish_region`. The signed preview link shows the draft.
+- **Proposed design.** `apply_theme_preset`, `set_fonts` and changes to a color scheme that is in use are held until a person applies them from **Waiting for you**, or an agent with **Publish** calls `apply_design`. A new color scheme is saved at once, since nothing uses it yet.
+- **Two new permissions, both off until you turn them on.** **Manage the site** covers site settings, redirects, renaming and deleting pages, snapshots and the cache. **Read form submissions** covers form submissions and analytics. Add `'manage' => true` or `'data' => true` under `filamentcraft.mcp.abilities`, or pass them to `->mcpAbilities()`.
+- **Limit a connection to some pages or parts.** The connect form has **Limit access**: pick pages, the header, the footer or the announcement bar. The agent cannot see or change anything else, and loses the site-wide tools.
+- **Dry runs and confirmations.** Every write takes `dry_run: true` and returns what it would change. Every tool that changes the live site or deletes something needs `confirm: true` and otherwise only reports what would happen.
+- **Agent change log with revert.** `list_changes` shows what agents changed; `revert_change` takes one change back. A draft change comes back as a new draft. A live change is restored from its snapshot and needs **Publish**.
+- **Tool search.** With `laravel/mcp` 1.3 or newer, the 13 tools that existed before stay listed to the agent and the new ones are found with `search_tools`, so a long tool list does not fill the agent's context. `filamentcraft.mcp.tool_search` turns it off.
+- **Your own analytics and redaction.** `->mcpAnalyticsUsing(fn (Site $site, $from, $to): array => ...)` feeds `analytics_summary`. `->mcpSubmissionFieldsUsing(fn (Submission $submission, Site $site): array => ...)` decides which answers of a form submission an agent may read.
+- **`get_site_context` says what is locked.** It lists the tools the connection lacks a permission for and which permission turns each on, plus the drafts waiting to be published.
+
+### Changed
+
+- **`edit_region` no longer goes live.** It now needs **Write drafts**, not the old "Change header and footer" permission, and saves a draft. To let an agent put header and footer changes live, grant **Publish**.
+- **Change design no longer changes the live site.** `apply_theme_preset` proposes the preset. Applying it needs a person or the **Publish** permission.
+- **The "Change header and footer" permission is now Publish, and it does more.** It covers publishing pages, header and footer drafts, proposed designs and snapshot restores. Connections that had it keep it, so they can now publish pages: review the connections you granted it to. It stays off unless you turned `publish` on.
+- **`create_page` is refused for a connection limited to some pages.**
+
+### Fixed
+
+- **A page in one language only.** `create_page` rejected a spec without content in the site's default language. Pass `locale` with `sections`, or leave `sections` out and pass `translations`.
+- **An unknown setting now says what is valid.** The error lists the settings that section or block takes and the closest match, like `Valid settings: heading, body. Did you mean [heading]?`.
+
 ## [1.42.28] — 2026-12-17
 
 No upgrade command is needed. Run `php artisan filament:assets` on deploy, as after every update.
