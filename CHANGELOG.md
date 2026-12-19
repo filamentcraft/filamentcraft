@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.42.30] — 2026-12-19
+
+### Fixed
+
+- **Footer links no longer vanish in a custom footer.** A footer section that extends the built-in one and declares only the old `link` block had its links turned into `column` blocks it has no settings for, so every column rendered a heading with no links, on the live site and in drafts an AI agent wrote. Stored blocks are now only upgraded to block types the section declares.
+
 ## [1.42.29] — 2026-12-18
 
 Run `php artisan filamentcraft:upgrade` after updating: this release adds columns for header and footer drafts, connection limits and the agent change log. Run `php artisan filament:assets` on deploy, as after every update.
