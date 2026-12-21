@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.42.31] — 2026-12-21
+
+### Fixed
+
+- **An AI agent connection can no longer take back another connection's draft change.** `revert_change` now works on the connection's own changes; a connection with the publish permission can still revert any. `list_changes` marks the rest as not revertible.
+- **A batch of tools counts as that many requests.** Tools run through `execute_tools` used to share one request of the per-minute limit. Every tool call now counts, so the limit set with `mcpLimits()` holds for batches too.
+
 ## [1.42.30] — 2026-12-19
 
 ### Fixed
