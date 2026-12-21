@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.42.32] — 2026-12-21
+
+### Fixed
+
+- **Hero beside a photo wastes less room on phones.** A hero with its photo at the start or end and no surface behind the copy no longer keeps the copy's inner padding on small screens, so the heading starts higher and the text uses the full width. The photo is taller there (4:3, was 16:9), and three proof points now sit on one row.
+- **Hero headings no longer split short words.** On phones a heading could break as "web-sites" or "prod-ucts". Only words of twelve letters or more are hyphenated now.
+- **Stats band of four is a two-by-two grid on phones** instead of one tall column.
+- **A hero with its photo at the start shows the photo first on phones.** It used to fall below the text, so the first screen had no picture.
+- **The announcement bar stays on one line on phones.** The text is smaller and the link shows as an arrow, with its label kept for screen readers.
+- **Sections leave less empty space on phones.** Section padding on small screens now caps at 48px, however large the theme's section spacing is.
+- **Text on bento photo tiles is readable.** It now sits at the bottom of the tile, on the dark end of the photo's shade.
+
+### Changed
+
+- **New screenshots in the Modern starter site.** The editor, phone and language images that the Modern starter and presets use now show the current editor on a calmer sample page. Run `php artisan filament:assets` after updating so the new images are published.
+
 ## [1.42.31] — 2026-12-21
 
 ### Fixed
