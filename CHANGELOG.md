@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.42.33] — 2026-12-22
+
+### Added
+
+- **Header over the first section.** The header can sit on top of a page's opening hero image or video, or a store hero banner: transparent, or as a floating rounded box. Pages that do not start with such a hero keep the normal header. A transparent header can use its own colors and its own logo, and a pinned one gets its normal look back after the image. Turn it off for one page in that page's hero.
+
 ## [1.42.32] — 2026-12-21
 
 ### Fixed
