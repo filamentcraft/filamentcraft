@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.42.34] — 2026-12-22
+
+### Fixed
+
+- **Two tabs no longer overwrite each other.** Saving a section wrote back every setting the tab had open, so a change saved in another tab was lost without a word. A tab now writes only what you changed in it. The same goes for blocks and the site-wide style settings. If both tabs change the same field, the last save wins.
+- **Saving a header, footer, announcement or shared section says it is live.** The message used to be "Draft saved", although these go straight to the live site.
+- **Prices use each language's own separators.** Polish, Czech, Swedish and others showed `12,345.50` instead of `12 345,50`, and German, Spanish, Italian and Dutch showed `12 345,50` instead of `12.345,50`.
+- **Page links picked before the site has a public address follow the page later.** With `public_routes` off and no `publicUrlUsing()`, the link picker can only store the preview address. It now says so, and those links open the real page as soon as an address is set.
+- **A duplicated section gets its own block ids** instead of repeating the ids of the original.
+- **FAQ items are named by their question in the settings panel**, not all called "Question". Other blocks without a title show their text the same way, as in the section tree.
+- **No "Create your own" card when the section builder is off** (`section_definitions.enabled`).
+- **Section and color scheme names show as you wrote them.** The editor no longer capitalizes every word.
+- **The editor stylesheet no longer overrides your panel's `sr-only` utilities.**
+- **Product listing: the selected filter keeps its name next to its marker**, and the sort bar scrolls on its own on phones instead of making the page wider than the screen.
+- **Product carousel lines up with the sections around it** on wide screens.
+
 ## [1.42.33] — 2026-12-22
 
 ### Added
