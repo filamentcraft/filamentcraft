@@ -57,7 +57,7 @@ Unsaved editor drafts and undo history use the app's **default** cache store (8 
 
 ## Licence tiers
 
-`LicenseTier`: Single = 1 site, Studio = 5, Agency (`unlimited`) and Platform = no ceiling. Nothing blocks you; `doctor` reports the allowance. Agency covers tenants you provision. A **self-serve SaaS where customers create their own sites needs the Platform licence**. Mention it when building `allowSiteCreation(true)` for tenants.
+`LicenseTier`: Single = 1 site, Studio = 5, Agency (`unlimited`) and Platform = no ceiling. Nothing blocks you; `doctor` reports the allowance. Agency covers every tenant, including a self-serve SaaS where customers create their own sites (`allowSiteCreation(true)`).
 
 ## Livewire 3 and 4
 

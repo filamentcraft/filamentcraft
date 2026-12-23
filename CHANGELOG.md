@@ -7,6 +7,44 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.42.35] — 2026-12-23
+
+### Added
+
+- **An app can hand over its own unsaved input.** The editor fires `filamentcraft:before-save` on `window` before it saves, publishes or leaves, and waits up to 5 seconds for the promises passed to `waitUntil()`.
+- **A section can say that it draws the main heading** through `rendersPageHeading()`, so the SEO checklist counts your own sections too.
+
+### Fixed
+
+- **Text typed in a block field is in what you save and publish.** With Livewire 4 it stayed in the browser until after the action, and the preview did not show it.
+- **A deleted, moved or added link is saved.** The same goes for every list the settings panel changes itself.
+- **Text typed while another section is opening is saved in the section you typed it in.** If the list item it belongs to is gone, the list stays as it is and you are told.
+- **The header, footer and shared section previews no longer reload while you type in them.**
+- **One change is one undo step, and Redo brings rich text back.**
+- **Save and publish shortcuts work while you type.** Saving, publishing and leaving for the header, footer or another page wait for your last keystrokes, and a failed request says so.
+- **A field of a Livewire component nested in a section's settings no longer overwrites a setting of the section.**
+- **Withdrawing access stops an editor that is already open.** `canAccessUsing()` is asked on every request of the editor.
+- **The editor's shortcuts, styles and scripts stay on the editor page.** Other panel pages no longer load them or react to them.
+- **The editor works when opened by navigation in a panel with `->spa()`.**
+- **The preview follows even when the editor's script starts after it.**
+- **A plugin's `stylesheet()` and `script()` work on a panel that is not the default.** They reach the preview and the public page. Files of the default panel stay everywhere, as before; the preview adds those of the editor's panel, and a public page those of the panel of the site's owner.
+- **A section redrawn after a change sees the preview route.** `request()->route('template')` answers the same as on page load.
+- **`TemplatePublished` waits for the database commit,** as do `TemplateDraftSaved`, `SiteEditorSaved` and `SiteLocaleAdded`.
+- **Page settings are saved all at once or not at all.**
+- **Removing a language address raises Eloquent model events,** as do replaced redirects and a demoted default theme.
+- **Nested page addresses such as `mugs/white-mug` work everywhere.** The forms accept what the import and agents accept, and the address of a language is no longer rewritten when you leave the field.
+- **`enabledOn()` and `disabledOn()` of a section are followed** when a section is added, duplicated, placed as a shared section, added by an agent or the assistant, or imported from a hand-written spec. Sections already on a page stay.
+- **`editorOnly()` on a panel with other pages no longer answers 404 on its home address.**
+- **Without a Themes panel, replacing a store offers Undo in the success message** instead of pointing at the panel.
+- **The search and share previews show your domain,** or a translated example, instead of `yoursite.com`.
+- **People who edit pages read plain sentences.** Commands and config keys show only with debug on, in a local environment or in the console.
+- **The colour scheme field no longer carries an English label.**
+- **Fields and windows in the editor have their normal spacing again.** The editor's stylesheet switched off the inner spacing of Filament's own components.
+
+### Changed
+
+- **The Agency licence covers a self-serve SaaS again, with lifetime updates.** `filamentcraft:doctor` no longer points Agency keys with 25 or more sites to the Platform tier. Platform keys keep working.
+
 ## [1.42.34] — 2026-12-22
 
 ### Fixed

@@ -67,7 +67,7 @@ Add `php artisan filamentcraft:upgrade` after `migrate`, then `php artisan filam
 | Same, but the app's own UI is React/Vue/Livewire | `--standalone --owner=…`, plus `HasWebsiteEditor` on the user model |
 | Agency managing many client sites in one panel, no tenancy | default `auto` mode; sites are listed and created in the panel |
 
-Never `require` a tenancy package for FilamentCraft. It resolves sites from Filament's tenant or the owner model itself. A UUID/ULID owner or user model needs `database.owner_key_type` / `user_key_type` set before the first migrate. Customers creating their own sites (self-serve SaaS) need the Platform licence; Agency covers sites you provision.
+Never `require` a tenancy package for FilamentCraft. It resolves sites from Filament's tenant or the owner model itself. A UUID/ULID owner or user model needs `database.owner_key_type` / `user_key_type` set before the first migrate. The Agency licence covers every tenant, including customers creating their own sites (self-serve SaaS).
 
 Each tenant gets a live site the moment it exists through a **site blueprint** plus a model observer, so onboarding needs no manual step. Recipe, access control and the public tenant URL scheme (`/{tenantSlug}/{path}`) are in [references/tenancy-and-provisioning.md](references/tenancy-and-provisioning.md).
 
