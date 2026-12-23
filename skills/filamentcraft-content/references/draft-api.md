@@ -22,7 +22,7 @@ $draft->publish();                                       // save if dirty, then 
 - `StaleDraft` is thrown when someone else saved the page since you loaded it. Reload and redo the change; pass `force: true` only when the user asked to overwrite.
 - Errors throw `InvalidPageSpec`; `$e->errors` are `SpecIssue` objects (`code`, `path`, `message`, `toArray()`). Warnings collect on `$draft->warnings()`; open the draft with `strict: true` to throw on them.
 - Locked sections cannot be moved or removed (`section_locked`).
-- `SiteEditor::for($site)->region(RegionName::Footer)` edits a region with the same methods, but regions have no drafts: `save()` is live at once. Clear nothing by hand; it flushes the site cache.
+- `SiteEditor::for($site)->region(RegionName::Footer)` edits a region with the same methods, but its `save()` writes the live region at once, not the editor's draft. Clear nothing by hand; it flushes the site cache.
 - `SiteEditorSaved` fires once per save, after commit, for audit or billing.
 - `SiteEditor::for($site)->pages()` lists the site's pages (`PageSummary`). `revisePage($page, ['sections' => [...], 'translations' => [...]])` saves a spec as a new draft revision when you want to replace a list of sections rather than change single ones; `revisePageFromBlueprint($page, locales: ['fr'])` reseeds only those languages. Neither publishes.
 - To draft a whole site from a brief, queue it: `app(\FilamentCraft\Ai\SiteGeneration\SiteGenerator::class)->queue($site, $brief)` returns a run id, writes drafts only, and fires `SiteGenerationPageCompleted`, `SiteGenerationFinished` or `SiteGenerationFailed`; `->run($id)` reads progress. There is no facade method for the editor or for generation.

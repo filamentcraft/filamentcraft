@@ -21,7 +21,7 @@ php artisan filamentcraft:customize-section hero AppHero --replace --copy-view -
 ```
 
 - The class lands in `app/Sections` (auto-discovered) and inherits settings, blocks, presets, defaults and the view. Other flags: `--slug=` (rejected with `--replace`), `--namespace`, `--path`, `--view-path`, `--force` (rolls back on failure). When the target is outside `app/Sections` it prints the exact `->registerSection()` line. After a change on a live site run `filamentcraft:clear-cache`.
-- `--copy-view` copies the Blade view into `resources/views/sections` so you own the markup. Without it, the class keeps following the package view on updates.
+- `--copy-view` copies the Blade view into `resources/views/sections` so you own the markup. Without it, the class keeps following the package view on updates. A copied view ignores blocks and settings added later, though the editor still offers them.
 - `--copy-view` copies only the top view. A view that does `@include('filamentcraft::sections.partials.*')` keeps rendering the package's partials: copy the partials you want to change into `resources/views/sections/partials` and repoint the `@include` paths (e.g. the testimonials `moving` layout includes `partials.fx.cards-moving`, which includes `partials.fx.cards-moving-card`; `grep -n '@include' <view>`).
 - **Replacement keeps the built-in slug.** Every stored page and region resolves to your class with no migration, so stay compatible: keep existing setting and block keys, give new settings defaults, and tolerate legacy values. Test pages and regions (header and footer are regions).
 - Contact and Newsletter stay Livewire components when subclassed.
@@ -68,7 +68,7 @@ FilamentCraftPlugin::make()
     ->renderHook(RenderHook::SectionEnd, fn () => view('shop.trust-badges'), [HeroSection::class]);
 ```
 
-Hooks: `SectionStart`, `SectionEnd` (limit with the third argument), `HeaderNavStart`, `HeaderNavEnd`, `HeaderMobileMenuEnd`, `HeaderActionsStart`, `HeaderActionsEnd`, `FooterStart`, `FooterEnd`, `HeroContentEnd`, `ProductDetailGalleryAfter`, `ProductDetailPriceAfter`, `ProductDetailAddToCartAfter`, `ProductDetailInfoEnd` (the product-detail hooks get `['product' => ProductData]`). Header hook icons follow the header's Icon size with `class="fc-header__icon"` or `var(--fc-header-icon-size)`.
+Hooks: `SectionStart`, `SectionEnd` (limit with the third argument), `HeaderNavStart`, `HeaderNavEnd`, `HeaderMobileMenuEnd`, `HeaderActionsStart`, `HeaderActionsEnd`, `FooterStart`, `FooterEnd`, `HeroContentEnd`, `ProductDetailGalleryAfter`, `ProductDetailPriceAfter`, `ProductDetailAddToCartAfter`, `ProductDetailInfoEnd` (the product-detail hooks get `['product' => ProductData]`), `CartSummaryEnd`, `CheckoutSummaryEnd` (under the total; `['totals' => CartTotals]`). Header hook icons follow the header's Icon size with `class="fc-header__icon"` or `var(--fc-header-icon-size)`.
 
 Return a view, an `Htmlable` or a string (escaped). A section with a hook skips the fragment cache, so per-request output stays live.
 

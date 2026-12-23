@@ -6,7 +6,7 @@ license: MIT
 
 # Managing FilamentCraft content
 
-A site has **pages** (`Template`), each with an append-only list of **revisions** holding sections per locale; a **head** revision (the draft the editor opens) and a **published** revision (what visitors see). Header, footer and announcement bar are **regions**: one row each, no drafts. SEO, redirects and site settings are plain rows too.
+A site has **pages** (`Template`), each with an append-only list of **revisions** holding sections per locale; a **head** revision (the draft the editor opens) and a **published** revision (what visitors see). Header, footer and announcement bar are **regions**: one row each, holding the live content (`sections_json`) and, beside it, the saved draft the editor and AI agents publish from (`draft_json`). SEO, redirects and site settings are plain rows too.
 
 Most content work belongs in the editor. Do it in code when the user asks for a script, a seeder, a bulk change, or a change across many sites, and say what you changed and whether it is live.
 
@@ -14,7 +14,7 @@ Most content work belongs in the editor. Do it in code when the user asks for a 
 
 1. **Never edit a revision.** To change sections on an existing page use `SiteEditor::page()` ([references/draft-api.md](references/draft-api.md)); it handles revisions, and `StaleDraft` tells you the page changed since you loaded it. Otherwise append one (`parent_revision_id` = current head) under a row lock, move `head_revision_id`, fire `TemplateDraftSaved`. Publish with `$template->publishHead()`, never by setting `published_revision_id`. Recipes: [references/pages-and-revisions.md](references/pages-and-revisions.md).
 2. **Draft by default.** Leave page changes as a draft unless the user asked for them live, so the team can review them in the editor (History can roll back). Say which it is.
-3. **Some writes are live the moment you save**: regions (header/footer/announcement), page SEO (`TemplateSeo::write`), site settings, redirects, slugs, and AI translation of a region. Read the current value first, merge, and tell the user it is live.
+3. **Some writes are live the moment you save**: regions written from code (`sections_json`, `SiteEditor::region()->save()`), page SEO (`TemplateSeo::write`), site settings, redirects and slugs. Read the current value first, merge, and tell the user it is live.
 4. **Find the site safely.** Site slugs are only unique per owner. Use `Site::query()->forOwner($team)->live()->first()` in tenant apps, an id, or `ExportSiteCommand::findSite()` semantics (id, else a slug only one site uses). Use the model scopes (`forSite`, `published`, `draft`, `forOwner`, `live`) and `Model::query()`; models may be overridden by the host.
 5. **Back up before bulk changes**: `php artisan filamentcraft:export <site> --with-history` (a zip you can re-import), or a theme snapshot for settings changes (filamentcraft-theming).
 6. **Cache:** publishing (from the editor or `publishHead()`) and seeded publishes flush the site's cached sections and sitemap. After writing regions, SEO, site settings or locales in code, run `php artisan filamentcraft:clear-cache <site>`. Never use `php artisan cache:clear` for this: it also wipes everyone's unsaved editor drafts and undo history.

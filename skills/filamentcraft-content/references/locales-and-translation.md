@@ -37,7 +37,7 @@ $run = app(LocaleTranslator::class)->translateTemplate($page, $site, 'en', 'fr',
 ```
 
 - `translateTemplate()` writes a **draft** revision ("Translated to …"); publish when the user approves. It first copies source to target, so it **replaces** whatever the target bucket held, including hand translations (the revision keeps the old text; History can undo). The editor leaves "Already translated" pages unticked, the code API has no such guard: check the target bucket first. From artisan the revision's `user_id` is null.
-- `translateRegion($region, $site, 'en', 'fr', $tier)` saves the header or footer **in place: live immediately**. The replaced content stays in the region's History ("Translated to …"), but ask first, and clear the cache after.
+- `translateRegion($region, $site, 'en', 'fr', $tier)` saves the header or footer as a **draft**: visitors see it once someone publishes it in the editor (or `app(\FilamentCraft\Pages\RegionDrafts::class)->publish($region)`). Before `filamentcraft:upgrade` has added the draft columns it writes the live region at once: ask first and clear the cache after.
 - Only text is sent; links, HTML, placeholders and numbers are protected and checked. A per-site translation memory makes re-runs nearly free.
 - From artisan or a queue there is no logged-in user, so a `->aiAccess(fn ($user) => …)` closure on the plugin may refuse. Rate limit: `ai.limits.requests_per_minute` (30).
 

@@ -101,3 +101,10 @@ Preset::make('modern', 'Modern')
 ```
 
 Applying a preset replaces the section's content. Settings it doesn't set fall back to schema defaults. Host apps can add or hide presets on any section without subclassing: `FilamentCraftPlugin::make()->addPresets(HeroSection::class, [Preset::make(...)])` and `->hidePresets(HeroSection::class, ['bold'])`.
+
+## Cards from your own models
+
+Articles, Team, Testimonials and Locations need no custom section to list host records: register a
+`RecordSource` with `->cardUsing(fn ($record, Site $site) => new FilamentCraft\Records\RecordCard(title: ...))`
+through `FilamentCraftPlugin::make()->recordSources([...])`. Merchants then pick "From a source" and a
+limit in the section. A custom source class implements `ShowsRecordsAsCards` (and `LimitsRecords`).

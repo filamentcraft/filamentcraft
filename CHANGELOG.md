@@ -7,6 +7,67 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.42.36] — 2026-12-23
+
+### Added
+
+- **Every block of every built-in section is marked on the editor canvas** with `data-fc-block` (its type) and `data-fc-block-id` (its id), so the editor and your own scripts can tell which element is which block. In your own section views, print `{{ $block->editorAttributes() }}` on a block's outer element. The live site prints neither.
+- **Click a block in the preview to open it.** A click on a card, question, tab or menu link selects its section and shows only that block's settings, with a way back to the section. Blocks outline on hover, the chosen one stays outlined and is marked in the section tree, and picking a tab in the tree switches the preview to it. Escape steps back to the section.
+- **A separate permission for publishing** with `canPublishUsing(fn ($user, $target) => ...)`. People it refuses can edit drafts but cannot publish, schedule, unpublish or change a live site in any other way, in the editor, the panel resources and AI agent connections. Without the callback nothing changes.
+- **Draft and publish for the header, footer and announcement bar.** Save keeps a draft your team shares, the preview shows it, and Publish puts it live. You can schedule it, and a chip and a badge say when a draft is waiting. Run `php artisan filamentcraft:upgrade`.
+- **Your own buttons, tabs and commands in the editor** with `editorButtons()`, `editorTabs()` and `editorCommands()`, plus four stable browser events (`filamentcraft:section-selected`, `draft-saved`, `page-published`, `region-published`).
+- **Edit blocks in the section tree.** Add a block at the end of a section, and duplicate, move or delete one from its menu or with the keyboard. Per-type limits and the section maximum apply, a deleted block can be undone, and header menu tiles and stacked footer blocks are indented under the block they belong to.
+- **Sections from files.** `sectionFiles()` reads `{slug}.json` and `{slug}.blade.php` pairs from a directory of your app: a section with settings and no class.
+- **A site as files.** `filamentcraft:export --folder` writes a readable, diffable folder of JSON; `filamentcraft:import` reads it and `filamentcraft:import-file` applies one file, as a draft or live. `syncFiles()` or `files.disk` keeps the folder current on save and publish.
+- **Events for regions, shared sections, design, themes and custom sections.** `RegionSaved`, `RegionDraftSaved`, `SharedSectionSaved`, `SiteDesignSaved`, `ThemeSaved` and `SectionDefinitionSaved` fire after commit from every path.
+- **A Repeat block in the section builder.** It draws the blocks inside it once per record, and each block can show a record value, such as an FAQ from your own table. Add fields with `repeatFields()`.
+- **Your own blocks in the section builder.** `sectionBlocks()` registers a `CustomBlock` with its own settings and view, such as a price or a buy button, with the current product passed in. Removed blocks keep their content.
+- **Deeper nesting in the section builder.** `section_definitions.max_depth` sets how many levels blocks can nest: 4 by default, 12 at most. The builder, the live page, imports, the doctor command and the MCP tools all follow it, and the builder says so when a block would go too deep.
+- **Theme presets can ship variants of dynamic pages.** `PresetPage::variantOf('product.show')` seeds a second layout for a dynamic template. Applying stops with an explanation, and changes nothing, when the variant could never show.
+- **A site can choose its own 404 page.** It is sent with status 404 and the site's header and footer, and left out of search. `FilamentCraft::notFoundResponse()` does the same for your own routes.
+- **Articles, Team, Testimonials and Locations can show your app's records.** Register a record source with `cardUsing()` and each section offers "Cards typed here" or "From a source" with a limit. New records appear by themselves. New public pieces: `RecordCard`, `ShowsRecordsAsCards` and `LimitsRecords`.
+- **MP4 and WebM videos in the media library.** The Video section, the hero background video and the builder's video block have a **Media library** button. New setting `uploads.max_video_size_kb` (100 MB); PHP and Livewire limits apply too, and the doctor says which one caps you.
+- **Product page blocks.** The product page's title, price, options, buy button, description, details and rating are blocks you can drag and remove, with repeatable **Accordion** and **Text** blocks for delivery or care notes. A page you have not changed looks as before.
+- **Your own product page blocks.** `->productBlocks()` registers blocks drawn by your Blade view, which gets the product.
+- **Everyday Store theme.** A ready made shop in the theme library: home, product list, product page, cart, checkout and a delivery and returns page, with header and footer links. It fills with your own products.
+- **Cart link in the header.** Turn on **Show a cart icon** in the header to link to the cart with a live item count, on desktop and phone. It appears once a store with a cart page is connected. Off by default.
+- **Cart drawer.** Turn on **Open the cart in a side panel** in the header: products are added without a page reload and the cart slides in, with quantity, remove, subtotal and optional suggested products. Without JavaScript the forms work as before. Off by default.
+- **JSON replies from the cart.** `cart/add`, `cart/update` and `cart/remove` answer with the cart when the request asks for JSON, and `GET cart` returns it.
+- **Add to cart in the product carousel**, with the new **Show add to cart** switch.
+- **Pages in the product listing.** Set **Products per page** and choose page numbers or a **Show more** button. Page 2 is its own canonical URL. Implement the optional `CountsProducts` interface and honour `CatalogQuery::$offset` to load one page at a time; without it the listing still pages correctly.
+- **Your own header blocks.** `->headerBlocks()` registers blocks such as an account link or store picker that sellers add, drag and repeat next to the built-in header items. Each is drawn by your Blade view.
+- **Several currencies in one store.** `->currencies()` with `ProductData::$prices` and `VariantData::$prices`: the listing, product page, cart and checkout follow the visitor's choice, the cart is always priced in one currency, and a signed shipping fee cannot be replayed in another. Turn on **Show currency switcher** in the header.
+- **Attribute filters in the product listing.** Implement `ProvidesProductFilters` to filter by brand, size, colour or your own fields, with counts and colour dots, and pick which filters show, and in what order, in the section settings. `CatalogQuery::$filters` carries the choice.
+- **Extra summary lines in the cart and checkout.** `->cartSummaryUsing()` adds a discount, gift wrap or fee that shows in the cart, checkout, confirmation and drawer and reaches `placeOrder()` in `CustomerDetails`. New render hooks `cart.summary.end` and `checkout.summary.end` for a coupon field.
+- **Price filter ranges** can be set per section or returned by the store with `ProvidesPriceRanges`, instead of the fixed 25, 75 and 150.
+
+### Changed
+
+- **AI translation of a header, footer or announcement saves a draft.** `LocaleTranslator::translateRegion()` no longer writes the live region once `filamentcraft:upgrade` has added the draft columns; publish it to put it live.
+- **Applying a theme preset or importing a site clears the header and footer drafts and schedules** it replaces. Undo brings back the ones it captured.
+- **Saving a header or footer keeps the undo history.** It clears on Publish and Discard.
+- **Saving a header, footer or announcement bar no longer puts it live.** Use Publish. Shared sections still go live on Save, and so do regions until the upgrade has added the new columns.
+- **Drag a section by its icon or name.** The small dot handle is gone, so names get the space. On touch screens, press and hold to drag and swipe to scroll. Alt with the up or down arrow moves the focused section. A locked section shows a lock after its name.
+- **Choosing a section unfolds its blocks** in the section tree, wherever it was chosen.
+- **Deleting a section no longer asks the browser to confirm.** It goes at once, with a message that names it and an Undo button. Undo puts the section back where it was and keeps what you changed since.
+- **Blocks can be dragged in the section tree**, not only in the settings panel.
+- **Creating a site preselects the theme** when there is only one.
+
+### Fixed
+
+- **A failing editor extension no longer takes the toolbar down.** The error is reported; a failing action shows a message.
+- **Discard never deletes a header draft someone else saved** after you opened the editor.
+- **The AI assistant and the media picker now respect `canPublishUsing()`** for site-wide colours, fonts and styles and for deleting files of a live site.
+- **Messages in the editor open below the top bar.** They covered Save and Publish, and stayed as long as the pointer was on them.
+- **The schedule dialog accepts the time you pick.** The date field could reject every time with a browser message about the nearest valid values.
+- **Dragging a section works after the list has updated.** A second drag handler could be attached to the same list, which then ignored the drag.
+- **Product gallery thumbnails** are small again in the editor canvas, not full-width strips.
+- **Side panels sit against the edge** of the screen instead of stopping short after they slide in.
+- **The centred logo on phones** no longer runs under the header buttons.
+- **Price ranges** such as `100,300,600` or `1 000, 3 000` are read as typed.
+- **The product listing no longer errors** when a filter parameter in the URL is an array, such as `?category[]=x`.
+- **The drag handle of a phone bottom sheet is a small bar again**, not a grey block.
+
 ## [1.42.35] — 2026-12-23
 
 ### Added
