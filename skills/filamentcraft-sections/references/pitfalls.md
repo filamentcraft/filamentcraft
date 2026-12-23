@@ -44,7 +44,7 @@ Config `section_definitions`: `enabled` (env `FILAMENTCRAFT_SECTION_DEFINITIONS`
 
 ## Section contract notes
 
-- `enabledOn()` / `disabledOn()` are listed by `filamentcraft:sections --json` but **not enforced**; do not rely on them. `wrapper()` is descriptive and wraps nothing. `maxBlocks()` (default 16) is only the AI assistant's fallback cap; `Block::limit()` is the enforced cap.
+- `enabledOn()` / `disabledOn()` limit where a section can be added: `*`, `header`, `footer`, `announcement`, `page`, a page type, or a dynamic template name such as `product.show`. Sections already placed stay. `wrapper()` is descriptive and wraps nothing. `maxBlocks()` (default 16) is only the AI assistant's fallback cap; `Block::limit()` is the enforced cap.
 - `category()` groups the catalog (default `general`); `description()` and `$previewImage` feed the picker.
 - `filamentcraft:sections <slug> --json` includes defaults and full presets.
 - Section ids become anchors: sanitised to `A-Za-z0-9._-`; empty gives no anchor; ids starting `fc-` get none.
