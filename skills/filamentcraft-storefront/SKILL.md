@@ -57,9 +57,20 @@ FilamentCraft never stores products. Products, prices, stock and orders stay in 
 - **`products()` must honour `collection`** (`all`, `featured`, `new`, and any custom collection you register), `categorySlug` and `limit`. Product listing filters also send `sort` (`price-asc`, `price-desc`, `rating`, else featured), `minMinor`/`maxMinor` and `search`. Unknown collections should behave like `all`. The listing section reads the URL filters `?q=` (search), `?category=`, `?sort=`, `?min=` and `?max=` (price in major units, converted to minor); `?search=` is ignored. Collections like "related" or "recently viewed" need the current product, which `products()` cannot reach: see [references/adapter.md](references/adapter.md) "Related and recently viewed".
 - **Variants are strings or structured.** `variants: ['S', 'M']` stays name-only (no per-variant price, SKU or stock; a blank variant is accepted as null). For per-variant price, stock and image, pass `options` (`ProductOptionData`) plus `variants` as `VariantData`, and optional card `swatches`; see [references/adapter.md](references/adapter.md) "Options, variants and swatches". Prices always come from `priceFor()` server-side.
 - **`placeOrder()` re-reads every price** from the database inside a transaction (never trust the cart), writes the host's order, and returns `OrderResult::failed()` when nothing resolves.
-- **One currency per cart.** The built-in cart and checkout take the first line's `currencySymbol`/`symbolPosition` for every line and the total, so mixed currencies show wrong symbols and a meaningless total. Run one store per currency, or return `OrderResult::failed()` from `placeOrder()` on mixed lines.
+- **One currency per cart.** To sell in several, register them with `->currencies(Currency::base('EUR', '€'), Currency::make('PLN', 'zł', 4.3, 'after'))` and give each product and priced variant `prices: ['PLN' => new PriceData(54900)]`. The visitor's choice then prices the whole cart. The rate only converts amounts typed in the editor (shipping, thresholds, price ranges), never product prices. Without this, run one store per currency.
 - **Image URLs** must be absolute or root-relative. Resolve storage paths with `Storage::disk('public')->url($path)`.
 - Optional `meta` keys feed SEO: `sku`, `mpn` (dropped if they contain whitespace), `gtin` (only 8, 12, 13 or 14 digits), `brand`, `updated_at` (sitemap lastmod), `price_valid_until` (alias `sale_ends_at`). `JsonLd::offerDetailsUsing(fn (ProductData $p, Site $site): array => [...])` merges `shippingDetails` / `hasMerchantReturnPolicy` into every Offer.
+
+## Store features
+
+All are optional and off until used. Docs: `examples/ecommerce-store`.
+
+- **Large catalogs:** implement `CountsProducts` and honour `CatalogQuery::$offset`; the listing then loads one page at a time.
+- **Attribute filters** (brand, size, colour): implement `ProvidesProductFilters` and apply `CatalogQuery::$filters`. `ProvidesPriceRanges` sets the price filter's split points.
+- **Discounts and fees:** `->cartSummaryUsing(fn (CartContext $context): array => [...SummaryLine])`; the lines reach `placeOrder()` in `CustomerDetails`.
+- **Cart drawer and cart link:** header settings **Show a cart icon** and **Open the cart in a side panel**. `cart/add`, `update`, `remove` and `GET cart` also answer in JSON.
+- **Own blocks:** `->headerBlocks([...])` and `->productBlocks([...])` take `Block::make('slug')->view('...')`; product views receive `$product`.
+- **A starting point:** the **Everyday Store** theme writes `home`, `shop`, `product`, `cart`, `checkout` and `delivery-returns` pages that fill from the adapter.
 
 ## Caching
 

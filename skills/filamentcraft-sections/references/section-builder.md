@@ -27,6 +27,7 @@ Constraints that decide it:
 'section_definitions' => [
     'enabled' => env('FILAMENTCRAFT_SECTION_DEFINITIONS', true),
     'max_per_site' => 50,        // saved (published) definitions per site; 0 = unlimited
+    'max_depth' => 4,            // nesting levels, 12 at most
     'max_nodes' => 100,          // blocks per section; also enforced when rendering
     'allow_custom_code' => false, // alias: adds the HTML block to the palette and lets its JS run
     'allow_custom_html' => null,    // the HTML block alone; null follows allow_custom_code
@@ -56,9 +57,9 @@ The table comes from the `create_filamentcraft_section_definitions` migration (`
 
 - 25 blocks in six groups: Typography (heading, eyebrow, text, quote, list), Actions (button, badge, accordion, callout), Media (image, video, avatar, icon, logo), Data (stat, rating, price, progress, timeline), Layout (container, card, columns, masonry, spacer, divider). The 26th, `html`, appears only with `allow_custom_code`, but a stored `html` node still renders (sanitised, no JS) when it is off.
 - 24 starter layouts (`SectionStarter`), inserted as ordinary blocks.
-- Nesting depth 4 (`DynamicSectionRenderer::MAX_DEPTH`). Container, card, columns and masonry take children.
+- Nesting depth 4, or `section_definitions.max_depth` (12 at most; `BuilderLimits::maxDepth()`). Columns count as two levels. Container, card, columns and masonry take children.
 - Section style: color scheme, padding (`compact|comfortable|airy|none`), width (`narrow|normal|wide|full`).
-- The renderer drops nodes past depth 4 or past `max_nodes` silently and skips unknown node types (shows a placeholder only in the editor). Lowering `max_nodes` truncates sections already saved.
+- The renderer drops nodes past `max_depth` or past `max_nodes` silently and skips unknown node types (shows a placeholder only in the editor). Lowering `max_nodes` truncates sections already saved.
 
 ## Creating one from code
 
@@ -93,6 +94,24 @@ SectionDefinition::query()->create([
 Place it on a page as a section with `'type' => 'custom::team-intro'` and `settings` keyed by setting id. Run `php artisan filamentcraft:doctor` afterwards.
 
 Export/import carries definitions: the site export has a `sections.json`; import creates missing slugs and updates an existing one only when the incoming `version` is higher. Pages that reference a `custom::` type missing from both the site and the bundle are flagged on import.
+
+## Blocks from the host app
+
+`FilamentCraftPlugin::sectionBlocks([...])` (or `app(\FilamentCraft\Sections\Builder\CustomBlocks::class)->register(...)` without a panel) adds palette blocks under "From your app", stored as `app::{name}`.
+
+```php
+CustomBlock::make('product-price')->label('Price')->view('store.blocks.price')
+    ->settings([Text::make('note')])   // content: editable per page
+    ->design([Select::make('size')->options(['sm' => 'Small'])->default('sm')])   // builder only
+    ->acceptsChildren()                // view prints {{ $children }}
+    ->cacheable();                     // only when output depends on settings alone
+```
+
+View variables: `$settings`, `$block` (`$block->liveUpdate('note')`), `$section`, `$product` (current page's product or null; first product in the builder), `$children`, `$site`, `$locale`, `$designMode`. Missing or throwing blocks render nothing live and never remove the section.
+
+## Repeat block
+
+`EloquentRecordSource::make(...)->repeatFields([RecordField::text('question', 'Question'), RecordField::image(...), RecordField::link(...)])` (card sources get `card.*` fields for free) makes the source available to the `repeat` block: `{type: 'repeat', props: {source: 'faqs', limit: 6, layout: 'stack'}, children: [{type: 'heading', record: {text: 'question'}}]}`. At most 50 records, one query, never cached, no nesting.
 
 ## Moving, deleting, failing
 

@@ -41,7 +41,7 @@
 
 `siteSettings()`, `screenshotUrls()` and `resolvedPages()` are `final`: don't override them.
 
-`PresetPage::make(string $name, ?string $slug = null)` then `->homepage()`, `->withSections([...])`, `->ofType(TemplateType::...)`, `->seal()` (hides "Add section" on that page). Each call returns a copy. The slug defaults to `Str::slug($name)`; pass a fixed slug when the name is translated. Exactly one page should be `homepage()` (more than one fails validation; none makes the first page the homepage).
+`PresetPage::make(string $name, ?string $slug = null)` then `->homepage()`, `->withSections([...])`, `->ofType(TemplateType::...)`, `->seal()` (hides "Add section" on that page), `->variantOf('product.show')` (a second layout for a dynamic template whose `templateSlug()` is a closure; the preset apply and the doctor reject one that could never show). Each call returns a copy. The slug defaults to `Str::slug($name)`; pass a fixed slug when the name is translated. Exactly one page should be `homepage()` (more than one fails validation; none makes the first page the homepage).
 
 ## `style()`: what it may hold
 
