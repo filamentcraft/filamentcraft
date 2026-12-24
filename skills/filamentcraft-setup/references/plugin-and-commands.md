@@ -5,7 +5,7 @@
 | Area | Methods |
 |---|---|
 | Tenancy | `tenantSites(Owner::class, …)`, `singleSite(?id)`, `tenancy('auto'\|'none'\|'filament'\|'owner')`, `siteOwnerModel(Owner::class)` |
-| Access | `canAccessUsing(Closure)`, `allowSiteCreation(bool\|Closure)`, `lockBlueprintPages(bool\|Closure)`, `siteRoutingFields(bool\|Closure)`, `editorOnly()`, `withEditor(bool)`, `showAdvancedResources()` |
+| Access | `canAccessUsing(Closure)`, `canPublishUsing(Closure)`, `allowSiteCreation(bool\|Closure)`, `lockBlueprintPages(bool\|Closure)`, `siteRoutingFields(bool\|Closure)`, `editorOnly()`, `withEditor(bool)`, `showAdvancedResources()` |
 | Sections | `registerSection($class, $prefix = '')`, `discoverSectionsIn($path, $prefix = '')` (app/Sections is already scanned), `withBuiltinSections(bool)`, `allowSections([...])`, `withoutSections([...])`, `hidePresets($class, [...])`, `addPresets($class, [...])`, `renderHook(RenderHook, Closure, ?array $sections)`, `settingComponentUsing($settingClass, Closure)` |
 | Themes and design | `registerTheme($class)`, `registerThemes([...])`, `withoutBuiltinThemes()`, `theme('slug')`, `themePresets([...])`, `discoverThemePresetsIn($dir)`, `withoutBuiltinThemePresets()`, `brandKit(BrandKit)`, `brandFonts([...])`, `brandPalette([...], locked: true)`, `withoutBuiltinSchemes(bool\|array)`, `registerFont(BrandFont)` |
 | Pages | `registerBlueprint($class)`, `discoverBlueprintsIn($dir)`, `dynamicTemplates([...])` |

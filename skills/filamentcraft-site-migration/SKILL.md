@@ -139,6 +139,8 @@ Also check: every page at 390px wide (nav collapses, nothing overflows), RTL pag
 
 Work through [references/seo-and-redirects.md](references/seo-and-redirects.md): every old URL from the inventory must answer 200, or 301 to a 200, on the new site in one hop. Titles, descriptions, canonicals and hreflang must carry over, and the sitemap must list the new pages. Then hand over a go-live checklist: domain on the site, DNS, `markLive` or `--live`, the Search Console address change if the domain changes, and keeping the redirects for at least a year.
 
+To rehearse changes on a migrated site, work on a copy: `FilamentCraft::duplicateSite($site)` (or **Duplicate site** in the panel). Redirects, language addresses and links come with it; the domain does not.
+
 ## Phase 8: report
 
 Write `.fc-migration/report.md`: pages migrated (old URL, new URL, status), sections per page, custom sections created, anything left out (embeds, forms, dynamic features) and why, assets flagged for licensing, strings left empty, visual-diff results, and next steps. Summarise it for the user.

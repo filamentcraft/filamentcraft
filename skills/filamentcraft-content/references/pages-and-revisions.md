@@ -110,7 +110,7 @@ Then leave it as a draft, or publish (`$page->publishHead()`) if the user asked 
 
 ## Duplicate, rename, move
 
-- `$copy = $page->duplicateForSite()`: draft copy, slug `{slug}-copy`, head cloned, no SEO and no published version.
+- `$copy = $page->duplicateForSite()`: draft copy, head cloned, no SEO, no language addresses, no published version. The slug ends in the site's language (`about-copy`, `about-copie`), gets a number when taken, and can be chosen by the app with `duplicatePageSlugUsing(fn (Template $page, string $proposed): ?string)`. `duplicateWithSlug($slug)` skips the closure.
 - Slug changes are live at once and break the old URL. Add the redirect first, then save:
 
 ```php

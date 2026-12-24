@@ -30,7 +30,7 @@
 | Call | Canvas does |
 |---|---|
 | `liveUpdate('title')` / `->text()` | sets `textContent` |
-| `->html()` | sets `innerHTML` (rich text) |
+| `->html()` | sets `innerHTML` (rich text); rich text is then editable on the canvas |
 | `->outerHtml()` | replaces the element |
 | `->attr('src')`, `->attr('href')` | sets the attribute (empty `src` hides an `<img>`) |
 | `->style('--accent')` | sets a style property |

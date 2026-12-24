@@ -56,6 +56,10 @@ app(LocalizedSlugs::class)->sync($page, ['de' => 'ueber-uns', 'nl' => null]);   
 - Needs the `filamentcraft_template_slugs` table (`php artisan filamentcraft:upgrade`); without it `sync()` does nothing.
 - When translating a site, set the slugs in the same change as the content, or the translated page keeps the default-language URL.
 
+## A name per language
+
+`name` is the default language's name and the fallback. `$page->setNameFor('fr', 'À propos'); $page->save();` (null or '' removes), `$page->nameFor('fr')`. 190 characters at most; a duplicated page adds its copy ending to each. Stored in `names_json`, needs `php artisan filamentcraft:upgrade`. Editors: Page settings → **Names in other languages**. Specs, `createPage()` and MCP `create_page` / `rename_page` take `names: {fr: …}`. `HeaderMenu`, the link picker, breadcrumbs, titles and `llms.txt` use it; menu labels already typed are kept. AI translation proposes a missing name. When translating a site, set the names too.
+
 ## Per-locale SEO
 
 Titles and descriptions are per locale and are not inherited (only `og_image` and `indexable` are). Write them for every language: seo-and-redirects.md.
@@ -66,7 +70,7 @@ Titles and descriptions are per locale and are not inherited (only `og_image` an
 - Right-to-left is automatic for ar, he, fa, ur, ckb, dv, ps, sd, ug, yi (`$site->isRtl($locale)`); built-in sections use logical CSS, so check custom sections at 390px in RTL.
 - The header shows a language switcher when the site has several locales (header setting `show_locale_switcher`). Seeded and blueprint headers ship it `false`: set it `true` on the header section in every locale bucket in the same write that adds the locale (`applySettings($id, ['show_locale_switcher' => true])`), then clear the cache. hreflang alternates are emitted for **every** locale of the site (not only those with content), except pages that are not indexable or are canonicalised elsewhere.
 - Remembering the choice is session based (`localization.remember`, env `FILAMENTCRAFT_REMEMBER_LOCALE`, default on) and works only inside the `web` middleware group; an API/Inertia route or a CDN full-page cache in front will not see it.
-- Built-in section chrome strings ship in 8 languages (ar, de, en, es, fr, ja, nl, pt). For another language, `php artisan vendor:publish --tag=filamentcraft-translations` and add `lang/vendor/filamentcraft/<code>/filamentcraft.php`, or "Most popular", carousel and sheet labels stay English.
+- Built-in section chrome strings ship in all shipped languages (ar, de, en, es, fr, ja, nl, pt). For another language, `php artisan vendor:publish --tag=filamentcraft-translations` and add `lang/vendor/filamentcraft/<code>/filamentcraft.php`, or "Most popular", carousel and sheet labels stay English.
 - Site-wide SEO `description` applies to the default language only.
 
 ## Path-prefixed and host-owned locale URLs

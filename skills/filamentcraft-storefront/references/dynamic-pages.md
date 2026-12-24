@@ -95,3 +95,7 @@ DynamicTemplateDefinition::make('product.show')
 - Variants have no public URL (their own slug 404s) and are excluded from the sitemap, `llms.txt`, IndexNow, homepage choice and page kind.
 - `DynamicTemplateRegistry::variants($site, 'product.show')` lists them (drafts included); `definitionForSlug($slug)` maps a template key to its definition. Doctor warns about variants of an unregistered definition. Export and import carry `variant_of`.
 - Variants cannot be tested by requesting their slug: request the record's URL with a record that makes the closure return the key.
+
+## Preview with
+
+The editor's "Preview with" list for a dynamic definition comes from `->previewRecords(fn (string $search, Site $site): array => ['slug' => 'Label'])`, or `PreviewRecord::make(['a' => 'x', 'b' => 'y'], 'Label')->description()->image()` when the path has several parameters. `{product}` / `{category}` use the store catalog without it. The record is resolved by the definition's `bind()`, which must scope to the site.

@@ -70,6 +70,7 @@ All are optional and off until used. Docs: `examples/ecommerce-store`.
 - **Discounts and fees:** `->cartSummaryUsing(fn (CartContext $context): array => [...SummaryLine])`; the lines reach `placeOrder()` in `CustomerDetails`.
 - **Cart drawer and cart link:** header settings **Show a cart icon** and **Open the cart in a side panel**. `cart/add`, `update`, `remove` and `GET cart` also answer in JSON.
 - **Own blocks:** `->headerBlocks([...])` and `->productBlocks([...])` take `Block::make('slug')->view('...')`; product views receive `$product`.
+- **Pages served on another domain than links use:** `->liveUrlUsing(fn (Template $t, string $locale): ?string => …)` changes only the "View live" buttons (and MCP `live_url`), never links or SEO.
 - **A starting point:** the **Everyday Store** theme writes `home`, `shop`, `product`, `cart`, `checkout` and `delivery-returns` pages that fill from the adapter.
 
 ## Caching
@@ -83,6 +84,10 @@ Courses, events, rooms and similar listings each get their own `Catalog` (same r
 ## Host pages in the site shell
 
 Pages that aren't FilamentCraft templates (account, order history, a custom checkout, a lesson player) can still wear the site's header, footer, fonts and colors. There are four ways in: `#[\FilamentCraft\Attributes\Storefront]` on a full-page Livewire component, `Route::filamentCraftStorefront()`, Folio, or wrapping any Blade view in `<x-filamentcraft::layout>`. See [references/dynamic-pages.md](references/dynamic-pages.md).
+
+## The editor preview when your app serves the pages
+
+`->previewUsing(fn (Site $site, ?Template $template, string $locale): ?PreviewShell => PreviewShell::make()->withoutPackageStyles()->stylesheets([...])->scripts([...])->head($html)->header($html)->footer($html)->bodyAttributes([...]))` puts your stylesheet, header and footer around the sections in previews only, never on the public page. The HTML is trusted like a Blade view and runs on the panel's domain: never pass tenant or visitor content uncleaned. Keep the head stable, or every refresh reloads the canvas. Smaller: `pageHook(PageHook::Head, ..., inEditor: true)`.
 
 ## Done means
 
