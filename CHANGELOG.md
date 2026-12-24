@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.42.37] — 2026-12-24
+
+### Fixed
+
+- **Editing a section with a list works on Laravel 11 with PHP 8.2 or 8.3.** Since 1.42.35 the settings panel could stop with "Call to undefined function array_find_key()".
+
 ## [1.42.36] — 2026-12-23
 
 ### Added
