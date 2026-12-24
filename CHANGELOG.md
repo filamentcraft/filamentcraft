@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.42.39] — 2026-12-24
+
+### Added
+
+- **A new block can start with blocks inside.** `Block::startsWith()` gives an accordion its first row or a card its heading, by the same rules and with one undo. Blocks sent through the API, an import or an agent are stored as given.
+- **"Add block" under nested blocks** in the section tree, so a group is filled where its blocks appear. An empty one shows it while selected.
+- **Your own actions on section and block rows** with `sectionActions()` and `blockActions()`: reorder or leave out the built-in ones and add Filament actions with confirmations, forms and `authorize()`. This arranges the tree; it is not a permission.
+- **The editor in Polish.** Complete, contributed by [@webard](https://github.com/webard).
+
+### Changed
+
+- **The menu of a section row has everything**: move, duplicate, hide, copy, paste below and, last, Delete. The separate delete button is gone.
+- **A block added from the settings panel is opened right away**, as from the section tree.
+
+### Fixed
+
+- **A new block has its default texts in the language of the page**, not of the panel, wherever it is added.
+- **The Site filter of the Pages list named sites of other tenants**, and sites closed by `canAccessUsing()`. Only the names were shown: their pages could not be opened.
+- **`settingComponentUsing(Image::class, ...)` replaces the whole image field.** The strip with the Media library button is left out, and the share images and organisation logo in the SEO forms use your field too.
+- **When the session ends, the editor says so and keeps what you typed**, instead of leaving for the sign-in page. Sign in through the link, which opens a new tab, then save on the same page.
+- **The Draft badge stayed on a header, footer or announcement** after its draft was published or discarded.
+- **A sticky header given to `previewUsing()` sticks in the preview**, as it now stands right in the body.
+
 ## [1.42.38] — 2026-12-24
 
 ### Added

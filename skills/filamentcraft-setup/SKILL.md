@@ -105,6 +105,8 @@ Who may publish: `->canPublishUsing(fn (?Model $user, $target, ?Site $site): boo
 
 Switch off top bar actions with `->withoutEditorActions([EditorAction::NewPage, EditorAction::DeletePage])`, or a closure of `EditorContext` returning that list (`FilamentCraft\Enums\EditorAction`). Hidden and refused on the server; the editor only. Save, Publish, Undo and Redo stay.
 
+Arrange a tree row's actions with `->sectionActions()` / `->blockActions()`: `fn (array $actions, EditorContext $context): array` of Filament `Action` (an icon) and `ActionGroup` (a menu). Built-ins by name: `move_up`, `move_down`, `duplicate`, `delete`; sections also `toggle_hidden`, `copy`, `paste_below`; blocks also `move_in`, `move_out`, `add_inside`. Context has `sectionId`, `sectionType`, `blockId`, `blockType`. Tree only: not a permission, the preview toolbar and shortcuts still work.
+
 Content below each section row: `->sectionRowContent(fn (EditorContext $context, string $sectionId, string $type, array $settings) => view(...))`. The result is not escaped and settings are tenant content: use `{{ }}` or `e()`. Editor scripts listen for `filamentcraft:preview-clicked`, `section-rendered`, `section-toggled` and `setting-changed`, and write one draft setting by dispatching `filamentcraft:set-setting` with `{ sectionId, blockId?, setting, value }`; names are in `FilamentCraft\Enums\EditorEvent`.
 
 The preview routes do not run the panel's middleware. List what they need in `filamentcraft.editor.middleware` (cart and page password routes: `filamentcraft.storefront.middleware`).
