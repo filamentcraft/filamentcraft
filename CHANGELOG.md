@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.42.40] — 2026-12-24
+
+### Added
+
+- **Choose the buttons of the formatting bar in the preview** with `canvasToolbar()`, and those of the field in the panel with `richTextToolbar()`, for the whole editor or for one setting (`RichText::canvasToolbar()` and `toolbar()`). The bar can also offer underline, strikethrough, headings, lists, quotes and alignment. A format only one of the two offers survives an edit in the other.
+- **Leave out "Open in new tab"** in the link window with `linkTargets(false)`.
+- **Say how a block is named in the section tree** with `Block::summary()`.
+
+### Changed
+
+- **Rich text follows you in both places while you type.** A format button in the panel shows in the preview at once, and text typed in the preview reaches the panel after a short pause. One visit to a field is one undo step.
+
+### Fixed
+
+- **Formatting clicked right after typing in a rich text field was lost** when the page was saved.
+- **Typing in a rich text field while an earlier change was still on its way** could be overwritten by the answer.
+- **The section tree shows the words of a rich text**, and no longer the stored value of a size or layout setting.
+
 ## [1.42.39] — 2026-12-24
 
 ### Added
