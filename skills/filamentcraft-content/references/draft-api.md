@@ -28,3 +28,8 @@ $draft->publish();                                       // save if dirty, then 
 - To draft a whole site from a brief, queue it: `app(\FilamentCraft\Ai\SiteGeneration\SiteGenerator::class)->queue($site, $brief)` returns a run id, writes drafts only, and fires `SiteGenerationPageCompleted`, `SiteGenerationFinished` or `SiteGenerationFailed`; `->run($id)` reads progress. There is no facade method for the editor or for generation.
 - Extra photo tabs in the media picker (`imageSources()`, `UnsplashImageSource`) are plugin config, not content code; see https://filamentcraft.dev/guide/image-sources. The on-page photo credit follows `showImageCredits()`.
 - The class does not check who is calling. Resolve the site with `TenancyResolver::resolveAccessibleSite()` or your own policy first.
+
+## The draft a person has open
+
+`SiteEditor` edits the saved page. To read or change unsaved editor work use `FilamentCraft::openDraft($templateOrRegionOrShared, $user)` (`FilamentCraft\Pages\OpenDraft`): same section methods, plus `insertSection()` (paste rules), `replaceSection()`, `block()`, `insertBlock()`, `replaceBlock()`. `save()` writes the open draft only (one Undo step, no revision, never publishes) and throws `StaleDraft` when it changed since reading. On the editor page then `$this->dispatch('filamentcraft:reload-draft')`. Full guide: https://filamentcraft.dev/guide/draft-api#open-draft
+

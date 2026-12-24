@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.42.41] — 2026-12-24
+
+### Added
+
+- **Your own row actions get the content of the row.** Ask for `SectionState` or `BlockState` in an action, unsaved changes included, write it back with `replace()`, or add a section with `$context->insertSection()`. All changes of one action are one undo step.
+- **Work on the draft a person has open** with `FilamentCraft::openDraft()`, and let the editor show it with the `filamentcraft:reload-draft` event.
+- **The built-in row actions are classes** in `FilamentCraft\Editor\Actions\Rows`, so `sectionActions()` and `blockActions()` take a plain list as a table does. A section or block type can have its own list with `rowActions()`.
+- **A new block can start with first values for its own settings** through `startsWith(settings: [...])`. They are stored once, so a field emptied later stays empty.
+- **Buttons of rich text fields in groups:** `richTextToolbar()` and `RichText::toolbar()` take groups, as Filament does.
+
+### Changed
+
+- **Your own row actions wait for text that is still being saved**, as copying does.
+
+### Fixed
+
+- **A long list of rich text buttons was cut off** in the settings panel. It now wraps.
+- **Typing in a rich text of a block, or of a list in a section, took several undo steps.** One visit to the field is one step.
+- **Opening the editor with `wire:navigate` logged errors** about the zoom.
+- **A section whose `defaults()` names blocks only** could not be opened in the settings panel.
+
 ## [1.42.40] — 2026-12-24
 
 ### Added
