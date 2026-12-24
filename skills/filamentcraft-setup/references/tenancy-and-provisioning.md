@@ -171,6 +171,10 @@ final class WorkspaceObserver
 - The built-in four-family starter: `StarterSiteBlueprint::seed(StarterFamily::Editorial, $owner)`, or `php artisan filamentcraft:starter --family=editorial --owner=1`.
 - A `DatabaseSeeder` using `WithoutModelEvents` mutes the `SiteCreated` event that auto-seeding listens to.
 
+### A site without a site blueprint
+
+`FilamentCraft::createSite($name, owner: $workspace, starterPages: false)` (or `app(SiteProvisioner::class)->create()`) creates an empty draft site: default theme, app language, free slug. `attributes:` takes only `theme_id`, `default_locale`, `locales`, `status`, `domain`, `subdomain`, `settings_json`. Use it for imports and tests. `starterPages: true` seeds the registered blueprints. To keep them out of your own `Site::create()`, wrap it in `BlueprintAutoSeedListener::withoutAutoSeed()`.
+
 ## Access control
 
 - `->canAccessUsing(fn (?Model $user): bool => …)` gates the whole builder (403).

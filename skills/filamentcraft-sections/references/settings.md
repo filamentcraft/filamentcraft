@@ -20,7 +20,8 @@ All types live in `FilamentCraft\Settings\Types` and extend `FilamentCraft\Setti
 | `info(string)` / `helperText(string)` | help text under the field |
 | `required(bool = true)` | |
 | `visibleIf(array)` | `['layout' => 'split', 'cta_enabled' => true]`: strict `===`, all must match |
-| `cssVar(string, ?unit)` | theme settings only; ignored on sections |
+| `cssVar(string, ?unit)` | theme settings; on sections and blocks only together with `perDevice()` |
+| `perDevice()` | a second value for phones, stored as `{id}__phone`; only Select, EnumButtons, Range, Number, Checkbox, Color. Read with `phone($id)` or `phoneClass($id, $prefix)` |
 
 The editor picks the live mode itself. Toggles and selects update the canvas instantly; typed fields (Text, Textarea, Number, Range, Color, Image, Link, RichText) update on blur.
 
@@ -30,7 +31,7 @@ The editor picks the live mode itself. Toggles and selects update the canvas ins
 |---|---|---|---|
 | `Text` | `placeholder()`, `maxLength()` | string | string |
 | `Textarea` | `placeholder()`, `rows()` (3) | string | string |
-| `Number` | `min()`, `max()`, `step()` (ints) | number | number |
+| `Number` | `min()`, `max()`, `step()` (int or float) | number, as entered | number |
 | `Range` | `min()`, `max()`, `step()`, `unit()` | number | number |
 | `Select` | `options(array\|EnumClass::class)`, `searchable()`; no multi-select | string key (`'3'`, not `3`) | string |
 | `Radio` | `options(array\|EnumClass::class)` | string | string |

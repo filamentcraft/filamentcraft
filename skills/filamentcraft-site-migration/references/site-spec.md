@@ -45,6 +45,7 @@ php artisan filamentcraft:import .fc-migration/site.json --replace=acme --force 
 - `publish`: default true, meaning the page is published inside the (draft) site. False keeps it as a draft page.
 - `seo`: a flat object for the default locale, or keyed by locale: `{ "en": {...}, "fr": {...} }`.
 - `locales` + `translations`: do not list a locale you will not translate. An extra locale with no content still advertises hreflang and sitemap entries that serve the default language (duplicate content).
+- `names` (per page): the page name in each extra locale, `{"fr": "À propos"}`. Menus, breadcrumbs and titles use it.
 - `translations`: a full section list per extra locale. A locale without a list falls back to the default locale on the public site. Translate every visible string; don't leave mixed languages.
 
 ## Sections

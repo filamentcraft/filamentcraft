@@ -7,6 +7,56 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.42.38] — 2026-12-24
+
+### Added
+
+- **Zoom in the preview** next to the device buttons: Fill, Fit or 50 to 150 percent, in steps from 25 to 200, with keyboard shortcuts. Your browser remembers it per device.
+- **More for your own editor scripts.** Show your own content below each section row with `sectionRowContent()`, set one setting with the `filamentcraft:set-setting` browser event (checked like a typed value, draft only), and listen for folding a row, a changed setting, a click in the preview and a redrawn section.
+- **Bold, italic and links on the canvas.** Click rich text in the preview to format it, add or remove links to pages and addresses, and paste without the clutter. It follows the setting's toolbar, keeps page references, and works with the keyboard, on touch screens and in right-to-left text.
+- **Add in the preview.** A + line between sections adds a section (or pastes a copied one) right there, a + in a section or block adds a block, and the section menu has "Add section below". An empty page takes a paste too.
+- **A window to add blocks.** With six block types or more, "Add block" opens a searchable window with cards, and blocks can carry a description, category and preview picture. Set `editor.block_window_from` to change when.
+- **Your app can open that window with its own list** with `pickerCatalogs()` and the `open-picker` event, and hears the choice in `picker-chosen` and `filamentcraft:picker-chosen`.
+- **Copy a section and paste it on another page**, or another site you may open: every language comes along, page links and pictures follow (what cannot come along is named in a notice), and one undo takes it back.
+- **A value for phones.** Alignment, text size, image ratio and similar settings can differ on phones; mark your own with `perDevice()`. Content without a phone value renders as before.
+- **Limit how often a section stands in one place** with `maxPerPlace()`. A full one stays in **Add section**, greyed out with the reason, and every way of adding a section follows it. A scheduled replacement takes its target's place and is not counted, and a shared section cannot be saved if it would break the limit or placement rule of a page that holds it. The assistant and agents can swap one for another in a single request, and the assistant says when it left an addition out.
+- **Header, Footer and Announcement Bar have their own places.** Once the region is enabled, Header and Footer are added there only, and the Announcement Bar goes into the announcement region. Sections already placed stay.
+- **Publishing per site, with your reason.** `canPublishUsing()` also receives the site, and may return a policy `Response` whose message is shown instead of the standard text. Callbacks with fewer arguments work as before. The new page form asks once a site is chosen.
+- **Access per site.** `canAccessUsing()` now also receives the site, so one person can edit one site of an owner and not another. Refused sites are left out of switchers and lists, their editor and preview are refused, and they cannot be published, so a theme they use cannot be edited by you either while they are live. Callbacks with one argument work as before.
+- **Switch off single actions of the editor** with `withoutEditorActions([EditorAction::NewPage, ...])` or a closure that decides per page and person. They are hidden in the menus and the command palette and refused on the server, and their fields leave the site and page settings.
+- **Your own middleware on the editor, cart and page password routes** with `filamentcraft.editor.middleware` and `filamentcraft.storefront.middleware`. A redirect or refusal is never inserted into the preview, and `filamentcraft:doctor` warns about an unknown entry.
+- **A separate address for "View live"** with `liveUrlUsing(fn ($template, $locale) => ...)`, for pages served on another domain than the one links use. Links and SEO keep the public address.
+- **"Preview with" for dynamic pages.** Choose which product, category or record of your own a dynamic page is previewed with, from the top bar. Fill the list with `previewRecords()` on the definition; store products and categories work without it.
+- **Fractions in `Number` settings.** `min()`, `max()` and `step()` accept floats, and the value is kept as entered.
+- **A section chooses its wrapper panels** with `wrapperPanels()`: typography, visibility on devices, spacing and entrance animation. A panel it leaves out is hidden, and an earlier value is kept but not applied.
+- **Blocks inside blocks** for sections written in code: `Block::accepts()` and `Block::onlyInside()`, the `<x-filamentcraft::blocks>` component to draw a level, and `sections.max_block_depth` and `sections.max_blocks_total` to cap them. The rules apply wherever a block is added, imported, translated or written by an AI agent. The editor shows such sections as a tree: drag or use the keyboard and the menu to move blocks between levels, and the settings panel shows one block at a time with a breadcrumb. Sections without `accepts()` work and store as before.
+- **Duplicate a whole site** from the editor, the dashboard or the Sites table, or with `FilamentCraft::duplicateSite()`. The copy is a draft without a domain, its links point at its own pages, files are shared, and secrets, form entries, history and schedules stay behind. `SiteDuplicated` fires afterwards.
+- **An empty site from code** with `FilamentCraft::createSite()`, with the starter pages only when you ask. `BlueprintAutoSeedListener::withoutAutoSeed()` is now safe to nest.
+- **Your app can choose the address of a duplicated page** with `duplicatePageSlugUsing()`. The proposed ending now follows the site's language, keeps nested addresses, and also avoids language and dynamic page addresses.
+- **Page names in each language.** Menus built from pages, breadcrumbs, page titles and the link picker use them, specs, exports and agents carry them, and AI translation proposes a missing one, and a duplicated page marks each of them as a copy. Run `php artisan filamentcraft:upgrade`.
+- **Your app decides what surrounds the sections in the preview** with `previewUsing()`: its own styles, scripts, header and footer, without the package stylesheet if you like. Page hooks can opt in to the preview, and there is a new head slot. The public page is not affected.
+
+### Changed
+
+- **`filamentcraft:before-save` can stop the action.** A rejected promise or `preventDefault()` leaves the editor as it is. The event is now also raised before undo, redo and an automatic save, and before leaving through a link in the preview. Before leaving, a listener that does not answer in time no longer lets the editor go on by itself: it asks first.
+
+### Fixed
+
+- **Text is no longer lost after two failed requests.** Livewire's error window could leave the editor unable to send, while Save and Publish reported success. The editor now shows its own message, with the error page behind "Show details" in local development, and says when the session has expired.
+- **Leaving keeps what you typed.** The browser's back button sends canvas and panel text first, or asks. Closing the tab asks for rich text and block fields that are not sent yet, and leaving asks only once.
+- **Autosave no longer drops a link you are still choosing**, and Discard now also drops canvas text that had not been sent.
+- **No more false "unsaved changes".** Empty fields you only passed through, "same as desktop" chosen twice and undoing everything leave nothing to save. The status no longer says "Saved" while a change could not be sent, and autosave tries again when the connection is back.
+- **The route names the page you are on.** After going from one page to another in the editor, `request()->route('template')` was the page before, so an app's own component in a render hook read the wrong one.
+- Reordering a map inside a custom field, or setting a key in it to `null`, is saved.
+- **A failed request no longer makes the editor send requests without end.** Its messages are now drawn in the browser, so you see them while the server is away; they can be closed and go away once a later change is saved.
+- **Switching something off inside a custom field is saved.** Missing, `false`, an empty text and an empty list are no longer treated as the same value inside a setting.
+- **A denied `Response` is no longer read as yes.** `canPublishUsing()`, `canAccessUsing()`, a record source's `authorize()` and the plugin's other yes or no callbacks cast it to true or failed on it, so returning `Response::deny()` did not refuse the action.
+- **A refused deletion leaves everything in place.** When your `deleting` listener refuses to delete a page, its addresses in other languages, its history and the homepage stay as they were. The same holds for shared sections, media files and font files, and files are removed only once the delete is committed.
+- **A number that is too large can no longer empty a page.** The editor now refuses to store sections it cannot write, keeps the previous draft and says so.
+- **The preview works for someone who uses two panels with different tenants.** In the second panel it answered 404.
+- Two blocks given the same `id`, in a section's defaults, a preset, a blueprint or an imported page, no longer share one field, so typing in one leaves the other alone. Spec checks report the repeat.
+- **Arabic counts read correctly for every number** in the gallery, shared sections, the cart and the assistant's change notes.
+
 ## [1.42.37] — 2026-12-24
 
 ### Fixed

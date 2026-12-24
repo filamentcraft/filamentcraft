@@ -20,6 +20,7 @@ Most content work belongs in the editor. Do it in code when the user asks for a 
 6. **Cache:** publishing (from the editor or `publishHead()`) and seeded publishes flush the site's cached sections and sitemap. After writing regions, SEO, site settings or locales in code, run `php artisan filamentcraft:clear-cache <site>`. Never use `php artisan cache:clear` for this: it also wipes everyone's unsaved editor drafts and undo history.
 7. **Host-level SEO files need `filamentcraft.public_routes = true`** (off by default; read when routes load, so `route:clear` after changing it). Without it there is no host `sitemap.xml`, `robots.txt`, `llms.txt`, IndexNow key file or fallback page route. Tenant path mounts (`Route::filamentCraftTenant()`) still serve pages, redirects and a per-tenant sitemap, and `publicUrl()` returns the tenant URL. Only without any public route does `publicUrl()` fall back to the logged-in preview URL.
 8. **Presets are not just copy.** `BlueprintSection::fromPreset()` brings effects (`backdrop`, `heading_effect`, `cta_style`), bundled stock photos and dummy links like `/start` onto the site. Blank or override them on a client's real pages.
+9. **Blocks can hold blocks.** When `get_section_schema` shows `accepts`, children go in the parent's `blocks`. Keep them when you rewrite a section: `update` with `blocks` replaces the whole list.
 
 ## Find your task
 
@@ -52,3 +53,9 @@ php artisan filamentcraft:doctor                   # SEO, routes, cache, forms a
 - No revision was edited in place, and anything live-on-save was merged, not overwritten.
 - Cache cleared if you wrote regions, SEO, settings or locales in code.
 - You told the user what changed, what is live, and how to undo it.
+
+## Copying sections between pages and sites
+
+People can do it in the editor: "Copy section" and "Paste section below" (or Ctrl/⌘ C and V on a section row), also across sites they may open. It is one clipboard per person for a day; page links follow the page with the same slug, pictures are shared, and shared sections stay on their own site.
+
+The preview also adds: a + line between sections adds or pastes at that place, a + in a section or block adds a block, and the section menu has "Add section below".

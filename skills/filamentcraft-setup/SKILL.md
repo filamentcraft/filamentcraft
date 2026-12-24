@@ -73,6 +73,8 @@ Each tenant gets a live site the moment it exists through a **site blueprint** p
 
 To add or revise pages on a site that already exists (seeders, demo accounts, connectors), use `FilamentCraft\Pages\SiteEditor`; it writes drafts and never publishes. `SiteEditor::for($site)->page($page)` also edits the sections of an existing page (see the filamentcraft-content skill). To give a new customer a first draft of a whole site from a brief, queue `app(SiteGenerator::class)->queue($site, $brief)` (`FilamentCraft\Ai\SiteGeneration\SiteGenerator`); there is no facade method for either.
 
+To give a new tenant a ready-made site, duplicate one: `FilamentCraft::duplicateSite($template, $name, owner: $team)`. The copy is a draft without a domain, shares media files, leaves secrets and form entries behind, and fires `SiteDuplicated`. Page passwords are dropped for another owner.
+
 ## URLs and domains
 
 - `public_routes` on registers a fallback route plus `sitemap.xml`, `robots.txt` and `llms.txt`. A request maps to a site by exact `domain` (its `www.` twin also serves), then `subdomain` under `filamentcraft.domain.primary` (the APP_URL host by default), then tenancy, then the first live site. A host that matches a **non-live** site returns 404, and so does an unknown subdomain once any site has one.
@@ -96,6 +98,18 @@ FilamentCraftPlugin::make()
     ->brandFonts(['inter', 'lora'])
     ->viteBuild('build', ['resources/css/site.css']);
 ```
+
+Access per site: take a second argument, `->canAccessUsing(fn (?Model $user, ?Site $site): bool => $site === null || $user->can('update', $site))`. `$site` is `null` for navigation; refusing `null` closes everything. Policies are not asked by themselves, and visitors, jobs and commands are never asked.
+
+Who may publish: `->canPublishUsing(fn (?Model $user, $target, ?Site $site): bool|Response => …)`. `$target` is the page, header/footer or shared section, `null` for a site-wide change; `$site` says which site. Return `Illuminate\Auth\Access\Response::deny('reason')` to show your reason. A denied `Response` counts as no in every yes/no callback of the plugin.
+
+Switch off top bar actions with `->withoutEditorActions([EditorAction::NewPage, EditorAction::DeletePage])`, or a closure of `EditorContext` returning that list (`FilamentCraft\Enums\EditorAction`). Hidden and refused on the server; the editor only. Save, Publish, Undo and Redo stay.
+
+Content below each section row: `->sectionRowContent(fn (EditorContext $context, string $sectionId, string $type, array $settings) => view(...))`. The result is not escaped and settings are tenant content: use `{{ }}` or `e()`. Editor scripts listen for `filamentcraft:preview-clicked`, `section-rendered`, `section-toggled` and `setting-changed`, and write one draft setting by dispatching `filamentcraft:set-setting` with `{ sectionId, blockId?, setting, value }`; names are in `FilamentCraft\Enums\EditorEvent`.
+
+The preview routes do not run the panel's middleware. List what they need in `filamentcraft.editor.middleware` (cart and page password routes: `filamentcraft.storefront.middleware`).
+
+Your own list in the editor's picker window: `->pickerCatalogs(['recipes' => RecipeCatalog::class])` (implements `PickerCatalog`, yields `PickerCard`), open it with the `open-picker` event `{catalog, context}`, listen to `picker-chosen`. The context comes from the browser: scope queries to `$editor->site`.
 
 ## Connect an AI agent via MCP
 

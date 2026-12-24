@@ -13,7 +13,7 @@ metadata:
 Three layers, all compiled into one `<style id="fc-tokens">` that is printed **after** every stylesheet link:
 
 1. **Color schemes.** A scheme is 22 color tokens (`background`, `on-background`, `surface`, `primary`, `on-primary`, … `danger`, `on-danger`). They become `--fc-color-*` / `--color-*` variables plus Tailwind-style shade ramps. The site has one active scheme; any section can pin its own.
-2. **Theme settings.** The site's theme class declares settings (fonts, body size, heading scale, button/input/box radius, paddings, container width, section spacing). Each one with `->cssVar()` becomes a plain variable such as `--font-default` or `--button-radius`. Values live in `Site.settings_json`, keyed by setting id.
+2. **Theme settings.** The site's theme class declares settings (fonts, body size, heading scale, button/input/box radius, paddings, container width, section spacing). Each one with `->cssVar()` becomes a plain variable such as `--font-default` or `--button-radius`. Values live in `Site.settings_json`, keyed by setting id. With `->perDevice()` a setting also takes a phone value (`{id}__phone`), emitted in a `max-width:767px` block.
 3. **site.css.** The package stylesheet's `fc-*` classes consume both layers.
 
 Two consequences follow, and they explain most "it doesn't apply" bugs:
