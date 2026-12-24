@@ -90,4 +90,4 @@ Config equivalents: `filamentcraft.sections.allowed` (null = all) and `filamentc
 
 ## Setting editors
 
-`FilamentCraftPlugin::make()->settingComponentUsing(Link::class, fn (Link $setting, ?Site $site, ?Theme $theme) => MyLinkPicker::make($setting->id))` replaces the form component for every setting of that type. Label, default, helper text, required and `visibleIf` are still applied.
+`FilamentCraftPlugin::make()->settingComponentUsing(Link::class, fn (Link $setting, ?Site $site, ?Theme $theme) => MyLinkPicker::make($setting->id))` replaces the form component for every setting of that type. Label, default, helper text, required and `visibleIf` are still applied. A builder for `Image` also drops the media library strip and covers the SEO share images and organisation logo; its state is one string (path or address), and `$site` can be null.
