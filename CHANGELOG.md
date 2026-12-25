@@ -7,6 +7,43 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.42.42] — 2026-12-25
+
+Run `php artisan filamentcraft:upgrade`: this release adds columns for who saved a header draft, for automatic saves and for kept drafts. Until then the editor works as before.
+
+### Added
+
+- **A window when two people changed the same page**, header or shared section. It names who saved, when and what differs, and **Keep both** merges the two field by field. The editor also says when somebody else has saved a newer version (`editor.newer_version_check_ms`).
+- **Publishing asks before it sends saved changes of somebody else.**
+- **"Draft" or "Live" in the top bar for pages too**, with who saved last and when.
+- **Reset a global setting, or a whole group, to the theme's default.** Empty number fields show that default.
+- **A theme can list the colours it uses** with `ColorSchemeGroup::tokens()`, in its own words if you like.
+- **Choose the font files the editor takes** with `fontFormats()` or `filamentcraft.fonts.formats`.
+- **A hint when two colours of a scheme are hard to read together.**
+
+### Changed
+
+- **Discard goes back to the last version saved by hand.** "Go back to the live version" is an action of its own and names whose saved changes leave the page.
+- **Auto-save no longer publishes a shared section.** It is off where saving makes the content live at once.
+- **Settings refuse values that break their own rules**: a wrong colour, a number out of range or between two steps, an option that is not listed. The field shows why, and the last good value stays. A `Number` checks the step only when you call `step()`.
+- **A click on a colour scheme chooses it.** The pencil on the card edits it.
+- **The Studio theme's default fonts are now the system sans font.** They were set to a font that did not exist.
+- **Sections that cannot be shown say so in plain, translated words.** Details for developers appear in debug mode or with `rendering.show_errors`.
+
+### Fixed
+
+- **Text typed while a save or publish was running was lost.** So were the last words of a rich text when the server answered slowly.
+- **Undo brought back the whole page from before another person's save.** It now takes back your own change only.
+- **A field two people changed was overwritten without a question**, and so were the colours of two people editing different schemes.
+- **Text typed into a section or block that somebody else has deleted is kept**, and you can put it back.
+- **Dragging in an old section tree could move another row**, and a second drag right after the first was lost.
+- **An overwritten header or footer draft stays in the history.**
+- **"Save as shared section" stored one language as the content of all others.**
+- **The window for custom fonts deleted fonts somebody had just added.** It also accepted a font without a file, and the settings offered fonts of other sites.
+- **The section tree** is drawn once after a move and does far less work per row. It marks unknown blocks and those over the limit at the top of a section with nested blocks.
+- **An image hidden by `visibleIf` hides its preview and alt text too.**
+- **Section names in the preview** are shown as they are written.
+
 ## [1.42.41] — 2026-12-24
 
 ### Added
