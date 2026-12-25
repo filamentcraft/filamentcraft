@@ -130,6 +130,8 @@ FilamentCraftPlugin::make()->registerFont(
 
 The `@font-face` rules are emitted at the top of fc-tokens. Only bundle a commercial font after the user confirms the license covers the new site. `BrandFont::make(…)->stack('Arial, sans-serif')` registers a web-safe stack; `->face($url, $weight, FontStyle::Italic)` adds italics (Bunny links have none).
 
+Editors can also upload fonts ("Add custom font", each face needs a file or an address). `FilamentCraftPlugin::make()->fontFormats(['woff2'])` (config `filamentcraft.fonts.formats`, default woff2, woff, ttf, otf) limits what it takes; stored fonts in other formats keep working.
+
 **A slug that is not in the catalog loads nothing**: the value renders as a bare `font-family: playfair-display` with no `<link>`. Verify with `app(\FilamentCraft\Support\FontCatalog::class)->find($slug)` (an array when found, null means it will not load). The catalog is fetched from Bunny once and cached for 24 h, **including a 4-font fallback (inter, roboto, merriweather, jetbrains-mono) when the fetch fails** (sandbox, CI, deploy script, no network). After a failed fetch run `app(\FilamentCraft\Support\FontCatalog::class)->flush()`. Registering a `BrandFont` also fixes fonts you control.
 
 ## Custom CSS
