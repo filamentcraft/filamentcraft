@@ -94,7 +94,7 @@ Translate `text` and `cta_label` per locale before saving. Section scheduling (`
 
 ## Shared sections
 
-`FilamentCraft\Models\SharedSection` (table `filamentcraft_shared_sections`, swap via `filamentcraft.models.shared_section`) holds one section payload per site that pages and regions place by reference (a `shared-section` slice with `settings.shared_id`). Created in the editor with **Save as shared section** (copied into every site locale, the original becomes a reference); inserted from the **Shared** group of the add-section picker.
+`FilamentCraft\Models\SharedSection` (table `filamentcraft_shared_sections`, swap via `filamentcraft.models.shared_section`) holds one section payload per site that pages and regions place by reference (a `shared-section` slice with `settings.shared_id`). Created in the editor with **Save as shared section** (copied into every site locale, the original becomes a reference); inserted from the **Shared** group of the add-section picker. `FilamentCraftPlugin::sharedSections(false)` stops new saves and placements; existing ones stay editable and drawn. `sectionsInSharedUsing(fn (string $section, SharedSection $shared, string $type): bool)` or `'shared'` in a section's `disabledOn()` limits what may be added to one (`enabledOn()` and `*` do not apply); `app(SharedSections::class)->placedOn($shared)` returns the pages and regions that place it.
 
 - Editing happens in the editor's `?shared={id}` mode. Save is publishing (no draft; each save is kept in History), flushes the site cache and shows how many pages it affects.
 - **Detach** turns one placement back into a regular section. `DeleteSharedSection` refuses while `SharedSections::usageCount()` is above zero, so detach first.

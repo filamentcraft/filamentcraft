@@ -7,6 +7,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.42.43] — 2026-12-25
+
+Run `php artisan filament:assets` after the update. If you have published `editor/settings-panel.blade.php`, publish it again.
+
+### Added
+
+- **Colours, fonts and the other global settings are a draft** until you press "Publish the look". The preview shows it, Undo covers it, the assistant's changes go there too, and publishing a page asks whether the look goes along. The new `SiteDesignPublished` event says what went live.
+- **Events before something goes live:** `TemplatePublishing` and `RegionPublishing`. A listener can `refuse()` with a reason the person reads.
+- **Rename a section** in the tree. Without a name, the tree shows the first words of the section, or what the optional `summary()` of its class returns.
+- **Switch shared sections off** with `sharedSections(false)`.
+- **Limit the sections of a page** with `maxSectionsPerPage()` or `sections.max_per_page`.
+- **Choose what a shared section may hold** with `sectionsInSharedUsing()`, or `'shared'` in a section's `disabledOn()`. `SharedSections::placedOn()` says where one stands.
+- **Discarding a draft is announced:** `TemplateDraftDiscarded`, `RegionDraftDiscarded` and the browser event `filamentcraft:draft-discarded`.
+- **Load the latest saved version** from your own code with `filamentcraft:load-latest`.
+
+### Changed
+
+- **Moving between pages and languages no longer asks**, because your changes are kept. Pages with unsaved changes are marked in the list. Leaving the editor offers "Save and leave", "Leave" and "Stay".
+- **A language counts as translated only with all sections** of the default language. Otherwise the menu says how many it has.
+
+### Fixed
+
+- **The browser warned about unsaved changes when there were none.**
+- **After "Load latest", a field you were typing in kept showing your old words** and saved them again.
+- **Switching page or site could change the language** you were working in.
+- **The editor went on as usual when somebody had deleted the open page.** It now says so and can keep your text as a new page.
+- **An image or video that was too large failed without a word.** The message names the file, its size and the limit, and the other files still arrive.
+- **Deleting an image from its tile did not say where it is used.** A file another site still shows is kept.
+- **History** shows authors from the panel's own user provider and times in the panel's time zone, and takes in versions saved while it is open.
+
 ## [1.42.42] — 2026-12-25
 
 Run `php artisan filamentcraft:upgrade`: this release adds columns for who saved a header draft, for automatic saves and for kept drafts. Until then the editor works as before.

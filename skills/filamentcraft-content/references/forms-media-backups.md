@@ -69,6 +69,7 @@ $media?->update(['alt' => 'Glazed bowls on a shelf']);
 |---|---|
 | `SiteCreated` | a site row is created (the package auto-seeds blueprints on it) |
 | `SiteLocaleAdded` | a site gains a locale, or `default_locale` changes to a code not previously listed |
+| `TemplateDraftDiscarded`, `RegionDraftDiscarded` | a saved draft goes back (Discard, Back to live, agent discard); not for unsaved changes |
 | `TemplateDraftSaved` | editor save, history restore, AI page translation (fire it yourself when you append a revision) |
 | `TemplatePublished` | a page is published (editor or `publishHead()`); not fired by `BlueprintSeeder::seedOne(publish: true)`, so no IndexNow ping |
 | `SectionAdded` | a section is added in the editor |
