@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.42.44] — 2026-12-25
+
+Run `php artisan filament:assets` after the update. If you have published `editor/section-list.blade.php`, `editor/settings-panel.blade.php` or `editor/topbar/conflict.blade.php`, publish them again.
+
+### Added
+
+- **Add the sections a language is missing.** When the default language has a section this one lacks, the section list offers "Add" and "Not here", and "Add and translate" where AI is on. It lands between the same neighbours, and the rest of the page stays as it is. For pages built separately, choose from a list.
+- **Browser events for the look:** `filamentcraft:look-published` and `filamentcraft:look-discarded`, with the names of the settings.
+
+### Changed
+
+- **Whoever may edit can prepare the look.** Changing or discarding the draft of the global settings no longer needs the right to publish. "Publish the look" still does, and so do theme presets and imports.
+
+### Fixed
+
+- **Saving wrote all languages of a page**, so "Overwrite anyway" in one undid somebody else's work in another. Changes in different languages no longer clash, and overwriting replaces only the languages you both changed. Headers, footers and shared sections work the same way.
+- **Any change of the global settings copied the theme's own colour schemes into the site**, so later changes of the theme never arrived. Only schemes somebody changed are stored, and the next change clears copies equal to the theme's.
+- **The conflict window** names a field the way the settings panel does, in your language.
+- **The reason a publish was refused** leaves the screen once something is published, and a new reason replaces the old one.
+- **A font of the wrong kind** is refused with a plain sentence, not a list of MIME types.
+- **Editing a colour scheme** no longer shows its key above the colours.
+
 ## [1.42.43] — 2026-12-25
 
 Run `php artisan filament:assets` after the update. If you have published `editor/settings-panel.blade.php`, publish it again.
