@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.42.45] — 2026-12-26
+
+Run `php artisan filament:assets` after the update. If you have published `editor/gallery-panel.blade.php`, publish it again.
+
+### Changed
+
+- **Deleting something in use names the places.** For a shared section, the message lists up to five pages, headers or footers, each a link that opens it in the editor. The media library does the same for a picture. A place says when it is only a draft, only an earlier version, or only in some languages.
+- **The top bar** is 6 px lower, and the buttons for devices, zoom, inspector and full screen are level.
+
+### Fixed
+
+- **Two saves of a shared section at the same moment** could lose one of them. The second now waits for the first, and texts in different languages are both kept. Headers and footers no longer ask in that case.
+- **Leaving the editor with nothing changed** no longer makes the browser ask about unsaved changes.
+- **The window for missing sections** labels its list in the language of the editor.
+- **PHP 8.6** no longer reports `spl_object_hash()` and a constant called `NAMESPACE`.
+
 ## [1.42.44] — 2026-12-25
 
 Run `php artisan filament:assets` after the update. If you have published `editor/section-list.blade.php`, `editor/settings-panel.blade.php` or `editor/topbar/conflict.blade.php`, publish them again.
